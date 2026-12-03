@@ -1,0 +1,2608 @@
+{
+  "node_count": 85,
+  "edge_count": 89,
+  "connected_components": 27,
+  "ecological_connectivity_index": 0.1841,
+  "top_hubs": [
+    {
+      "node_id": "GBI-105",
+      "name": "Presidential Park (2)",
+      "node_type": "green_patch",
+      "district": "Suburban",
+      "lat": 51.111317,
+      "lon": 71.452746,
+      "x_utm": 671685.0,
+      "y_utm": 5665065.0,
+      "area_ha": 13.23,
+      "mean_lst_c": 39.08,
+      "mean_ndvi": 0.455,
+      "betweenness_centrality": 0.0123,
+      "degree_centrality": 0.0714
+    },
+    {
+      "node_id": "GBI-103",
+      "name": "Presidential Park",
+      "node_type": "green_patch",
+      "district": "Yesil",
+      "lat": 51.115907,
+      "lon": 71.443987,
+      "x_utm": 671055.0,
+      "y_utm": 5665555.0,
+      "area_ha": 13.23,
+      "mean_lst_c": 38.33,
+      "mean_ndvi": 0.507,
+      "betweenness_centrality": 0.0095,
+      "degree_centrality": 0.0476
+    },
+    {
+      "node_id": "GBI-048",
+      "name": "Yesil Water Corridor #48",
+      "node_type": "blue_water",
+      "district": "Yesil",
+      "lat": 51.096915,
+      "lon": 71.463982,
+      "x_utm": 672525.0,
+      "y_utm": 5663490.0,
+      "area_ha": 8.82,
+      "mean_lst_c": 36.78,
+      "mean_ndvi": 0.168,
+      "betweenness_centrality": 0.0083,
+      "degree_centrality": 0.0714
+    },
+    {
+      "node_id": "GBI-106",
+      "name": "Presidential Park (3)",
+      "node_type": "green_patch",
+      "district": "Yesil",
+      "lat": 51.105967,
+      "lon": 71.443662,
+      "x_utm": 671069.0,
+      "y_utm": 5664449.0,
+      "area_ha": 66.15,
+      "mean_lst_c": 39.99,
+      "mean_ndvi": 0.302,
+      "betweenness_centrality": 0.008,
+      "degree_centrality": 0.0476
+    },
+    {
+      "node_id": "GBI-110",
+      "name": "Suburban Green Patch #110",
+      "node_type": "green_patch",
+      "district": "Suburban",
+      "lat": 51.104604,
+      "lon": 71.470391,
+      "x_utm": 672945.0,
+      "y_utm": 5664360.0,
+      "area_ha": 61.74,
+      "mean_lst_c": 39.33,
+      "mean_ndvi": 0.467,
+      "betweenness_centrality": 0.008,
+      "degree_centrality": 0.0714
+    }
+  ],
+  "nodes": [
+    {
+      "node_id": "GBI-062",
+      "name": "Baikonur Green Patch #62",
+      "node_type": "green_patch",
+      "district": "Baikonur",
+      "lat": 51.213961,
+      "lon": 71.473383,
+      "x_utm": 672746.3,
+      "y_utm": 5676528.6,
+      "area_ha": 7946.82,
+      "mean_lst_c": 42.78,
+      "mean_ndvi": 0.421,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0476
+    },
+    {
+      "node_id": "GBI-088",
+      "name": "Nura Green Patch #88",
+      "node_type": "green_patch",
+      "district": "Nura",
+      "lat": 51.081231,
+      "lon": 71.347026,
+      "x_utm": 664392.8,
+      "y_utm": 5661478.9,
+      "area_ha": 4035.15,
+      "mean_lst_c": 38.89,
+      "mean_ndvi": 0.551,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0
+    },
+    {
+      "node_id": "GBI-117",
+      "name": "Yesil Green Patch #117",
+      "node_type": "green_patch",
+      "district": "Yesil",
+      "lat": 51.065597,
+      "lon": 71.509922,
+      "x_utm": 675859.8,
+      "y_utm": 5660117.4,
+      "area_ha": 3126.69,
+      "mean_lst_c": 39.91,
+      "mean_ndvi": 0.512,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0
+    },
+    {
+      "node_id": "GBI-072",
+      "name": "Nura Green Patch #72",
+      "node_type": "green_patch",
+      "district": "Nura",
+      "lat": 51.164269,
+      "lon": 71.357845,
+      "x_utm": 664854.5,
+      "y_utm": 5670735.9,
+      "area_ha": 2028.6,
+      "mean_lst_c": 39.12,
+      "mean_ndvi": 0.529,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0119
+    },
+    {
+      "node_id": "GBI-075",
+      "name": "Almaty Green Patch #75",
+      "node_type": "green_patch",
+      "district": "Almaty",
+      "lat": 51.159424,
+      "lon": 71.478244,
+      "x_utm": 673289.2,
+      "y_utm": 5670473.9,
+      "area_ha": 1014.3,
+      "mean_lst_c": 39.37,
+      "mean_ndvi": 0.428,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0119
+    },
+    {
+      "node_id": "GBI-086",
+      "name": "Suburban Green Patch #86",
+      "node_type": "green_patch",
+      "district": "Suburban",
+      "lat": 51.118943,
+      "lon": 71.560791,
+      "x_utm": 679217.2,
+      "y_utm": 5666170.6,
+      "area_ha": 599.76,
+      "mean_lst_c": 39.59,
+      "mean_ndvi": 0.49,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0357
+    },
+    {
+      "node_id": "GBI-031",
+      "name": "Nura Water Corridor #31",
+      "node_type": "blue_water",
+      "district": "Nura",
+      "lat": 51.120602,
+      "lon": 71.334797,
+      "x_utm": 663397.0,
+      "y_utm": 5665828.8,
+      "area_ha": 595.35,
+      "mean_lst_c": 30.7,
+      "mean_ndvi": 0.531,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0
+    },
+    {
+      "node_id": "GBI-025",
+      "name": "Yesil Water Corridor #25",
+      "node_type": "blue_water",
+      "district": "Yesil",
+      "lat": 51.120429,
+      "lon": 71.472852,
+      "x_utm": 673059.4,
+      "y_utm": 5666126.2,
+      "area_ha": 493.92,
+      "mean_lst_c": 35.94,
+      "mean_ndvi": 0.296,
+      "betweenness_centrality": 0.0043,
+      "degree_centrality": 0.0476
+    },
+    {
+      "node_id": "GBI-022",
+      "name": "Nura Water Corridor #22",
+      "node_type": "blue_water",
+      "district": "Nura",
+      "lat": 51.149071,
+      "lon": 71.314368,
+      "x_utm": 661868.0,
+      "y_utm": 5668949.0,
+      "area_ha": 471.87,
+      "mean_lst_c": 33.74,
+      "mean_ndvi": 0.668,
+      "betweenness_centrality": 0.0017,
+      "degree_centrality": 0.0357
+    },
+    {
+      "node_id": "GBI-064",
+      "name": "Saryarka Green Patch #64",
+      "node_type": "green_patch",
+      "district": "Saryarka",
+      "lat": 51.20595,
+      "lon": 71.318393,
+      "x_utm": 661950.0,
+      "y_utm": 5675282.1,
+      "area_ha": 432.18,
+      "mean_lst_c": 42.92,
+      "mean_ndvi": 0.475,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0
+    },
+    {
+      "node_id": "GBI-036",
+      "name": "Taldykol Lake Corridor",
+      "node_type": "blue_water",
+      "district": "Nura",
+      "lat": 51.108629,
+      "lon": 71.37821,
+      "x_utm": 666478.0,
+      "y_utm": 5664594.9,
+      "area_ha": 388.08,
+      "mean_lst_c": 38.77,
+      "mean_ndvi": 0.378,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0238
+    },
+    {
+      "node_id": "GBI-001",
+      "name": "Baikonur Water Corridor #1",
+      "node_type": "blue_water",
+      "district": "Baikonur",
+      "lat": 51.23849,
+      "lon": 71.467002,
+      "x_utm": 672208.2,
+      "y_utm": 5679238.2,
+      "area_ha": 251.37,
+      "mean_lst_c": 43.6,
+      "mean_ndvi": 0.066,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0
+    },
+    {
+      "node_id": "GBI-049",
+      "name": "Nura Water Corridor #49",
+      "node_type": "blue_water",
+      "district": "Nura",
+      "lat": 51.08279,
+      "lon": 71.321046,
+      "x_utm": 662567.5,
+      "y_utm": 5661594.2,
+      "area_ha": 158.76,
+      "mean_lst_c": 35.65,
+      "mean_ndvi": 0.581,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0
+    },
+    {
+      "node_id": "GBI-023",
+      "name": "Nura Water Corridor #23",
+      "node_type": "blue_water",
+      "district": "Nura",
+      "lat": 51.160759,
+      "lon": 71.37552,
+      "x_utm": 666102.5,
+      "y_utm": 5670385.0,
+      "area_ha": 105.84,
+      "mean_lst_c": 35.23,
+      "mean_ndvi": 0.299,
+      "betweenness_centrality": 0.0011,
+      "degree_centrality": 0.0357
+    },
+    {
+      "node_id": "GBI-119",
+      "name": "Yesil Green Patch #119",
+      "node_type": "green_patch",
+      "district": "Yesil",
+      "lat": 51.08069,
+      "lon": 71.480961,
+      "x_utm": 673774.5,
+      "y_utm": 5661726.0,
+      "area_ha": 88.2,
+      "mean_lst_c": 42.69,
+      "mean_ndvi": 0.355,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0119
+    },
+    {
+      "node_id": "GBI-092",
+      "name": "Triathlon Park",
+      "node_type": "green_patch",
+      "district": "Almaty",
+      "lat": 51.136643,
+      "lon": 71.453029,
+      "x_utm": 671610.9,
+      "y_utm": 5667881.5,
+      "area_ha": 74.97,
+      "mean_lst_c": 40.82,
+      "mean_ndvi": 0.455,
+      "betweenness_centrality": 0.0009,
+      "degree_centrality": 0.0238
+    },
+    {
+      "node_id": "GBI-070",
+      "name": "Baikonur Green Patch #70",
+      "node_type": "green_patch",
+      "district": "Baikonur",
+      "lat": 51.19931,
+      "lon": 71.417536,
+      "x_utm": 668899.0,
+      "y_utm": 5674767.0,
+      "area_ha": 66.15,
+      "mean_lst_c": 41.55,
+      "mean_ndvi": 0.376,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0
+    },
+    {
+      "node_id": "GBI-106",
+      "name": "Presidential Park (3)",
+      "node_type": "green_patch",
+      "district": "Yesil",
+      "lat": 51.105967,
+      "lon": 71.443662,
+      "x_utm": 671069.0,
+      "y_utm": 5664449.0,
+      "area_ha": 66.15,
+      "mean_lst_c": 39.99,
+      "mean_ndvi": 0.302,
+      "betweenness_centrality": 0.008,
+      "degree_centrality": 0.0476
+    },
+    {
+      "node_id": "GBI-110",
+      "name": "Suburban Green Patch #110",
+      "node_type": "green_patch",
+      "district": "Suburban",
+      "lat": 51.104604,
+      "lon": 71.470391,
+      "x_utm": 672945.0,
+      "y_utm": 5664360.0,
+      "area_ha": 61.74,
+      "mean_lst_c": 39.33,
+      "mean_ndvi": 0.467,
+      "betweenness_centrality": 0.008,
+      "degree_centrality": 0.0714
+    },
+    {
+      "node_id": "GBI-115",
+      "name": "Nura Green Patch #115",
+      "node_type": "green_patch",
+      "district": "Nura",
+      "lat": 51.09198,
+      "lon": 71.383201,
+      "x_utm": 666887.3,
+      "y_utm": 5662755.0,
+      "area_ha": 57.33,
+      "mean_lst_c": 41.82,
+      "mean_ndvi": 0.334,
+      "betweenness_centrality": 0.0023,
+      "degree_centrality": 0.0238
+    },
+    {
+      "node_id": "GBI-074",
+      "name": "Baikonur Green Patch #74",
+      "node_type": "green_patch",
+      "district": "Baikonur",
+      "lat": 51.19216,
+      "lon": 71.455535,
+      "x_utm": 671580.0,
+      "y_utm": 5674060.0,
+      "area_ha": 52.92,
+      "mean_lst_c": 42.26,
+      "mean_ndvi": 0.311,
+      "betweenness_centrality": 0.0046,
+      "degree_centrality": 0.0476
+    },
+    {
+      "node_id": "GBI-107",
+      "name": "Suburban Green Patch #107",
+      "node_type": "green_patch",
+      "district": "Suburban",
+      "lat": 51.106299,
+      "lon": 71.518485,
+      "x_utm": 676305.0,
+      "y_utm": 5664662.5,
+      "area_ha": 52.92,
+      "mean_lst_c": 39.03,
+      "mean_ndvi": 0.484,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0238
+    },
+    {
+      "node_id": "GBI-114",
+      "name": "Yesil Green Patch #114",
+      "node_type": "green_patch",
+      "district": "Yesil",
+      "lat": 51.097255,
+      "lon": 71.492497,
+      "x_utm": 674520.0,
+      "y_utm": 5663595.0,
+      "area_ha": 52.92,
+      "mean_lst_c": 40.01,
+      "mean_ndvi": 0.452,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0357
+    },
+    {
+      "node_id": "GBI-014",
+      "name": "Baikonur Water Corridor #14",
+      "node_type": "blue_water",
+      "district": "Baikonur",
+      "lat": 51.211427,
+      "lon": 71.468725,
+      "x_utm": 672429.5,
+      "y_utm": 5676233.2,
+      "area_ha": 48.51,
+      "mean_lst_c": 37.09,
+      "mean_ndvi": 0.521,
+      "betweenness_centrality": 0.0026,
+      "degree_centrality": 0.0476
+    },
+    {
+      "node_id": "GBI-085",
+      "name": "Almaty Green Patch #85",
+      "node_type": "green_patch",
+      "district": "Almaty",
+      "lat": 51.150213,
+      "lon": 71.536983,
+      "x_utm": 677431.4,
+      "y_utm": 5669589.5,
+      "area_ha": 48.51,
+      "mean_lst_c": 39.53,
+      "mean_ndvi": 0.473,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0119
+    },
+    {
+      "node_id": "GBI-098",
+      "name": "Triathlon Park (2)",
+      "node_type": "green_patch",
+      "district": "Suburban",
+      "lat": 51.124438,
+      "lon": 71.457534,
+      "x_utm": 671971.4,
+      "y_utm": 5666535.0,
+      "area_ha": 48.51,
+      "mean_lst_c": 39.76,
+      "mean_ndvi": 0.451,
+      "betweenness_centrality": 0.0052,
+      "degree_centrality": 0.0476
+    },
+    {
+      "node_id": "GBI-109",
+      "name": "Astana Botanical Garden (2)",
+      "node_type": "green_patch",
+      "district": "Yesil",
+      "lat": 51.106023,
+      "lon": 71.416764,
+      "x_utm": 669186.0,
+      "y_utm": 5664393.0,
+      "area_ha": 44.1,
+      "mean_lst_c": 37.56,
+      "mean_ndvi": 0.593,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0119
+    },
+    {
+      "node_id": "GBI-056",
+      "name": "Nura Water Corridor #56",
+      "node_type": "blue_water",
+      "district": "Nura",
+      "lat": 51.059934,
+      "lon": 71.369771,
+      "x_utm": 666061.7,
+      "y_utm": 5659161.7,
+      "area_ha": 39.69,
+      "mean_lst_c": 31.44,
+      "mean_ndvi": 0.45,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0
+    },
+    {
+      "node_id": "GBI-003",
+      "name": "Baikonur Water Corridor #3",
+      "node_type": "blue_water",
+      "district": "Baikonur",
+      "lat": 51.239304,
+      "lon": 71.518223,
+      "x_utm": 675780.0,
+      "y_utm": 5679450.0,
+      "area_ha": 35.28,
+      "mean_lst_c": 35.94,
+      "mean_ndvi": 0.72,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0119
+    },
+    {
+      "node_id": "GBI-060",
+      "name": "Yesil Water Corridor #60",
+      "node_type": "blue_water",
+      "district": "Yesil",
+      "lat": 51.049222,
+      "lon": 71.452834,
+      "x_utm": 671921.2,
+      "y_utm": 5658161.2,
+      "area_ha": 35.28,
+      "mean_lst_c": 32.22,
+      "mean_ndvi": 0.735,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0119
+    },
+    {
+      "node_id": "GBI-091",
+      "name": "Nura Green Patch #91",
+      "node_type": "green_patch",
+      "district": "Nura",
+      "lat": 51.137451,
+      "lon": 71.305524,
+      "x_utm": 661290.0,
+      "y_utm": 5667637.5,
+      "area_ha": 35.28,
+      "mean_lst_c": 31.55,
+      "mean_ndvi": 0.735,
+      "betweenness_centrality": 0.0017,
+      "degree_centrality": 0.0238
+    },
+    {
+      "node_id": "GBI-093",
+      "name": "Suburban Green Patch #93",
+      "node_type": "green_patch",
+      "district": "Suburban",
+      "lat": 51.134327,
+      "lon": 71.525264,
+      "x_utm": 676672.5,
+      "y_utm": 5667795.0,
+      "area_ha": 35.28,
+      "mean_lst_c": 39.84,
+      "mean_ndvi": 0.401,
+      "betweenness_centrality": 0.0014,
+      "degree_centrality": 0.0476
+    },
+    {
+      "node_id": "GBI-108",
+      "name": "Nura Green Patch #108",
+      "node_type": "green_patch",
+      "district": "Nura",
+      "lat": 51.106999,
+      "lon": 71.387638,
+      "x_utm": 667143.8,
+      "y_utm": 5664435.0,
+      "area_ha": 35.28,
+      "mean_lst_c": 42.88,
+      "mean_ndvi": 0.172,
+      "betweenness_centrality": 0.0026,
+      "degree_centrality": 0.0357
+    },
+    {
+      "node_id": "GBI-112",
+      "name": "Suburban Green Patch #112",
+      "node_type": "green_patch",
+      "district": "Suburban",
+      "lat": 51.101227,
+      "lon": 71.483336,
+      "x_utm": 673863.8,
+      "y_utm": 5664015.0,
+      "area_ha": 35.28,
+      "mean_lst_c": 38.12,
+      "mean_ndvi": 0.574,
+      "betweenness_centrality": 0.0023,
+      "degree_centrality": 0.0595
+    },
+    {
+      "node_id": "GBI-122",
+      "name": "Yesil Green Patch #122",
+      "node_type": "green_patch",
+      "district": "Yesil",
+      "lat": 51.070744,
+      "lon": 71.405631,
+      "x_utm": 668535.0,
+      "y_utm": 5660445.0,
+      "area_ha": 35.28,
+      "mean_lst_c": 40.58,
+      "mean_ndvi": 0.533,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0119
+    },
+    {
+      "node_id": "GBI-017",
+      "name": "Baikonur Water Corridor #17",
+      "node_type": "blue_water",
+      "district": "Baikonur",
+      "lat": 51.188973,
+      "lon": 71.543601,
+      "x_utm": 677745.0,
+      "y_utm": 5673915.0,
+      "area_ha": 30.87,
+      "mean_lst_c": 35.19,
+      "mean_ndvi": 0.645,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0
+    },
+    {
+      "node_id": "GBI-094",
+      "name": "Suburban Green Patch #94",
+      "node_type": "green_patch",
+      "district": "Suburban",
+      "lat": 51.128763,
+      "lon": 71.533001,
+      "x_utm": 677235.0,
+      "y_utm": 5667195.0,
+      "area_ha": 30.87,
+      "mean_lst_c": 39.82,
+      "mean_ndvi": 0.342,
+      "betweenness_centrality": 0.0011,
+      "degree_centrality": 0.0357
+    },
+    {
+      "node_id": "GBI-005",
+      "name": "Baikonur Water Corridor #5",
+      "node_type": "blue_water",
+      "district": "Baikonur",
+      "lat": 51.23234,
+      "lon": 71.415557,
+      "x_utm": 668640.0,
+      "y_utm": 5678435.0,
+      "area_ha": 26.46,
+      "mean_lst_c": 38.93,
+      "mean_ndvi": 0.283,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0
+    },
+    {
+      "node_id": "GBI-050",
+      "name": "Yesil Water Corridor #50",
+      "node_type": "blue_water",
+      "district": "Yesil",
+      "lat": 51.089313,
+      "lon": 71.481073,
+      "x_utm": 673750.0,
+      "y_utm": 5662685.0,
+      "area_ha": 26.46,
+      "mean_lst_c": 39.55,
+      "mean_ndvi": 0.191,
+      "betweenness_centrality": 0.0043,
+      "degree_centrality": 0.0595
+    },
+    {
+      "node_id": "GBI-083",
+      "name": "Nura Green Patch #83",
+      "node_type": "green_patch",
+      "district": "Nura",
+      "lat": 51.162157,
+      "lon": 71.305754,
+      "x_utm": 661220.0,
+      "y_utm": 5670385.0,
+      "area_ha": 26.46,
+      "mean_lst_c": 33.88,
+      "mean_ndvi": 0.719,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0238
+    },
+    {
+      "node_id": "GBI-095",
+      "name": "Suburban Green Patch #95",
+      "node_type": "green_patch",
+      "district": "Suburban",
+      "lat": 51.131914,
+      "lon": 71.549397,
+      "x_utm": 678370.0,
+      "y_utm": 5667585.0,
+      "area_ha": 26.46,
+      "mean_lst_c": 42.12,
+      "mean_ndvi": 0.269,
+      "betweenness_centrality": 0.0006,
+      "degree_centrality": 0.0595
+    },
+    {
+      "node_id": "GBI-104",
+      "name": "Suburban Green Patch #104",
+      "node_type": "green_patch",
+      "district": "Suburban",
+      "lat": 51.114696,
+      "lon": 71.515941,
+      "x_utm": 676095.0,
+      "y_utm": 5665590.0,
+      "area_ha": 26.46,
+      "mean_lst_c": 40.75,
+      "mean_ndvi": 0.268,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0238
+    },
+    {
+      "node_id": "GBI-041",
+      "name": "Suburban Water Corridor #41",
+      "node_type": "blue_water",
+      "district": "Suburban",
+      "lat": 51.111281,
+      "lon": 71.525357,
+      "x_utm": 676767.0,
+      "y_utm": 5665233.0,
+      "area_ha": 22.05,
+      "mean_lst_c": 42.36,
+      "mean_ndvi": 0.159,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0238
+    },
+    {
+      "node_id": "GBI-047",
+      "name": "Taldykol Lake Corridor (2)",
+      "node_type": "blue_water",
+      "district": "Nura",
+      "lat": 51.100545,
+      "lon": 71.351983,
+      "x_utm": 664671.0,
+      "y_utm": 5663637.0,
+      "area_ha": 22.05,
+      "mean_lst_c": 42.43,
+      "mean_ndvi": 0.266,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0119
+    },
+    {
+      "node_id": "GBI-059",
+      "name": "Yesil Water Corridor #59",
+      "node_type": "blue_water",
+      "district": "Yesil",
+      "lat": 51.053761,
+      "lon": 71.441312,
+      "x_utm": 671097.0,
+      "y_utm": 5658639.0,
+      "area_ha": 22.05,
+      "mean_lst_c": 32.89,
+      "mean_ndvi": 0.624,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0119
+    },
+    {
+      "node_id": "GBI-063",
+      "name": "Baikonur Green Patch #63",
+      "node_type": "green_patch",
+      "district": "Baikonur",
+      "lat": 51.225659,
+      "lon": 71.380616,
+      "x_utm": 666225.0,
+      "y_utm": 5677612.5,
+      "area_ha": 17.64,
+      "mean_lst_c": 43.55,
+      "mean_ndvi": 0.346,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0119
+    },
+    {
+      "node_id": "GBI-067",
+      "name": "Saryarka Green Patch #67",
+      "node_type": "green_patch",
+      "district": "Saryarka",
+      "lat": 51.206075,
+      "lon": 71.345029,
+      "x_utm": 663810.0,
+      "y_utm": 5675355.0,
+      "area_ha": 17.64,
+      "mean_lst_c": 41.08,
+      "mean_ndvi": 0.364,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0
+    },
+    {
+      "node_id": "GBI-069",
+      "name": "Baikonur Green Patch #69",
+      "node_type": "green_patch",
+      "district": "Baikonur",
+      "lat": 51.202566,
+      "lon": 71.469617,
+      "x_utm": 672525.0,
+      "y_utm": 5675250.0,
+      "area_ha": 17.64,
+      "mean_lst_c": 43.31,
+      "mean_ndvi": 0.174,
+      "betweenness_centrality": 0.0043,
+      "degree_centrality": 0.0595
+    },
+    {
+      "node_id": "GBI-090",
+      "name": "Nura Green Patch #90",
+      "node_type": "green_patch",
+      "district": "Nura",
+      "lat": 51.14063,
+      "lon": 71.405511,
+      "x_utm": 668272.5,
+      "y_utm": 5668215.0,
+      "area_ha": 17.64,
+      "mean_lst_c": 41.04,
+      "mean_ndvi": 0.423,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0119
+    },
+    {
+      "node_id": "GBI-097",
+      "name": "Zhetysu Park (2)",
+      "node_type": "green_patch",
+      "district": "Yesil",
+      "lat": 51.128295,
+      "lon": 71.431134,
+      "x_utm": 670110.0,
+      "y_utm": 5666902.5,
+      "area_ha": 17.64,
+      "mean_lst_c": 39.21,
+      "mean_ndvi": 0.416,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0238
+    },
+    {
+      "node_id": "GBI-100",
+      "name": "Suburban Green Patch #100",
+      "node_type": "green_patch",
+      "district": "Suburban",
+      "lat": 51.119046,
+      "lon": 71.489168,
+      "x_utm": 674205.0,
+      "y_utm": 5666010.0,
+      "area_ha": 17.64,
+      "mean_lst_c": 41.29,
+      "mean_ndvi": 0.317,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0119
+    },
+    {
+      "node_id": "GBI-116",
+      "name": "Yesil Green Patch #116",
+      "node_type": "green_patch",
+      "district": "Yesil",
+      "lat": 51.093613,
+      "lon": 71.463807,
+      "x_utm": 672525.0,
+      "y_utm": 5663122.5,
+      "area_ha": 17.64,
+      "mean_lst_c": 40.45,
+      "mean_ndvi": 0.382,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0476
+    },
+    {
+      "node_id": "GBI-120",
+      "name": "Nura Green Patch #120",
+      "node_type": "green_patch",
+      "district": "Nura",
+      "lat": 51.081367,
+      "lon": 71.394188,
+      "x_utm": 667695.0,
+      "y_utm": 5661600.0,
+      "area_ha": 17.64,
+      "mean_lst_c": 42.12,
+      "mean_ndvi": 0.238,
+      "betweenness_centrality": 0.0014,
+      "degree_centrality": 0.0238
+    },
+    {
+      "node_id": "GBI-027",
+      "name": "Baikonur Water Corridor #27",
+      "node_type": "blue_water",
+      "district": "Baikonur",
+      "lat": 51.155276,
+      "lon": 71.458081,
+      "x_utm": 671895.0,
+      "y_utm": 5669965.0,
+      "area_ha": 13.23,
+      "mean_lst_c": 37.1,
+      "mean_ndvi": 0.255,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0119
+    },
+    {
+      "node_id": "GBI-028",
+      "name": "Central Park (Yesil Bend)",
+      "node_type": "blue_water",
+      "district": "Nura",
+      "lat": 51.153377,
+      "lon": 71.397915,
+      "x_utm": 667695.0,
+      "y_utm": 5669615.0,
+      "area_ha": 13.23,
+      "mean_lst_c": 37.18,
+      "mean_ndvi": 0.402,
+      "betweenness_centrality": 0.0011,
+      "degree_centrality": 0.0357
+    },
+    {
+      "node_id": "GBI-030",
+      "name": "Almaty Water Corridor #30",
+      "node_type": "blue_water",
+      "district": "Almaty",
+      "lat": 51.141094,
+      "lon": 71.503365,
+      "x_utm": 675115.0,
+      "y_utm": 5668495.0,
+      "area_ha": 13.23,
+      "mean_lst_c": 43.04,
+      "mean_ndvi": 0.177,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0119
+    },
+    {
+      "node_id": "GBI-032",
+      "name": "Nura Water Corridor #32",
+      "node_type": "blue_water",
+      "district": "Nura",
+      "lat": 51.137454,
+      "lon": 71.376075,
+      "x_utm": 666225.0,
+      "y_utm": 5667795.0,
+      "area_ha": 13.23,
+      "mean_lst_c": 43.42,
+      "mean_ndvi": 0.204,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0119
+    },
+    {
+      "node_id": "GBI-044",
+      "name": "Astana Botanical Garden",
+      "node_type": "blue_water",
+      "district": "Yesil",
+      "lat": 51.105695,
+      "lon": 71.420447,
+      "x_utm": 669445.0,
+      "y_utm": 5664365.0,
+      "area_ha": 13.23,
+      "mean_lst_c": 35.98,
+      "mean_ndvi": 0.459,
+      "betweenness_centrality": 0.0043,
+      "degree_centrality": 0.0238
+    },
+    {
+      "node_id": "GBI-066",
+      "name": "Baikonur Green Patch #66",
+      "node_type": "green_patch",
+      "district": "Baikonur",
+      "lat": 51.206442,
+      "lon": 71.479848,
+      "x_utm": 673225.0,
+      "y_utm": 5675705.0,
+      "area_ha": 13.23,
+      "mean_lst_c": 39.04,
+      "mean_ndvi": 0.481,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0357
+    },
+    {
+      "node_id": "GBI-071",
+      "name": "Baikonur Green Patch #71",
+      "node_type": "green_patch",
+      "district": "Baikonur",
+      "lat": 51.201499,
+      "lon": 71.44551,
+      "x_utm": 670845.0,
+      "y_utm": 5675075.0,
+      "area_ha": 13.23,
+      "mean_lst_c": 41.41,
+      "mean_ndvi": 0.397,
+      "betweenness_centrality": 0.0017,
+      "degree_centrality": 0.0357
+    },
+    {
+      "node_id": "GBI-073",
+      "name": "Saryarka Green Patch #73",
+      "node_type": "green_patch",
+      "district": "Saryarka",
+      "lat": 51.197891,
+      "lon": 71.376178,
+      "x_utm": 666015.0,
+      "y_utm": 5674515.0,
+      "area_ha": 13.23,
+      "mean_lst_c": 41.48,
+      "mean_ndvi": 0.343,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0
+    },
+    {
+      "node_id": "GBI-084",
+      "name": "Almaty Green Patch #84",
+      "node_type": "green_patch",
+      "district": "Almaty",
+      "lat": 51.156017,
+      "lon": 71.541215,
+      "x_utm": 677705.0,
+      "y_utm": 5670245.0,
+      "area_ha": 13.23,
+      "mean_lst_c": 42.39,
+      "mean_ndvi": 0.319,
+      "betweenness_centrality": 0.0006,
+      "degree_centrality": 0.0238
+    },
+    {
+      "node_id": "GBI-103",
+      "name": "Presidential Park",
+      "node_type": "green_patch",
+      "district": "Yesil",
+      "lat": 51.115907,
+      "lon": 71.443987,
+      "x_utm": 671055.0,
+      "y_utm": 5665555.0,
+      "area_ha": 13.23,
+      "mean_lst_c": 38.33,
+      "mean_ndvi": 0.507,
+      "betweenness_centrality": 0.0095,
+      "degree_centrality": 0.0476
+    },
+    {
+      "node_id": "GBI-105",
+      "name": "Presidential Park (2)",
+      "node_type": "green_patch",
+      "district": "Suburban",
+      "lat": 51.111317,
+      "lon": 71.452746,
+      "x_utm": 671685.0,
+      "y_utm": 5665065.0,
+      "area_ha": 13.23,
+      "mean_lst_c": 39.08,
+      "mean_ndvi": 0.455,
+      "betweenness_centrality": 0.0123,
+      "degree_centrality": 0.0714
+    },
+    {
+      "node_id": "GBI-111",
+      "name": "Taldykol Lake Corridor (3)",
+      "node_type": "green_patch",
+      "district": "Nura",
+      "lat": 51.106211,
+      "lon": 71.364471,
+      "x_utm": 665525.0,
+      "y_utm": 5664295.0,
+      "area_ha": 13.23,
+      "mean_lst_c": 42.54,
+      "mean_ndvi": 0.157,
+      "betweenness_centrality": 0.0014,
+      "degree_centrality": 0.0357
+    },
+    {
+      "node_id": "GBI-002",
+      "name": "Baikonur Water Corridor #2",
+      "node_type": "blue_water",
+      "district": "Baikonur",
+      "lat": 51.239787,
+      "lon": 71.495683,
+      "x_utm": 674205.0,
+      "y_utm": 5679450.0,
+      "area_ha": 8.82,
+      "mean_lst_c": 38.48,
+      "mean_ndvi": 0.678,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0119
+    },
+    {
+      "node_id": "GBI-011",
+      "name": "Baikonur Water Corridor #11",
+      "node_type": "blue_water",
+      "district": "Baikonur",
+      "lat": 51.21983,
+      "lon": 71.457008,
+      "x_utm": 671580.0,
+      "y_utm": 5677140.0,
+      "area_ha": 8.82,
+      "mean_lst_c": 39.13,
+      "mean_ndvi": 0.54,
+      "betweenness_centrality": 0.0023,
+      "degree_centrality": 0.0357
+    },
+    {
+      "node_id": "GBI-012",
+      "name": "Baikonur Water Corridor #12",
+      "node_type": "blue_water",
+      "district": "Baikonur",
+      "lat": 51.218352,
+      "lon": 71.437381,
+      "x_utm": 670215.0,
+      "y_utm": 5676930.0,
+      "area_ha": 8.82,
+      "mean_lst_c": 39.86,
+      "mean_ndvi": 0.509,
+      "betweenness_centrality": 0.0017,
+      "degree_centrality": 0.0238
+    },
+    {
+      "node_id": "GBI-026",
+      "name": "Nura Water Corridor #26",
+      "node_type": "blue_water",
+      "district": "Nura",
+      "lat": 51.158411,
+      "lon": 71.320085,
+      "x_utm": 662235.0,
+      "y_utm": 5670000.0,
+      "area_ha": 8.82,
+      "mean_lst_c": 33.92,
+      "mean_ndvi": 0.744,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0238
+    },
+    {
+      "node_id": "GBI-033",
+      "name": "Nura Water Corridor #33",
+      "node_type": "blue_water",
+      "district": "Nura",
+      "lat": 51.132292,
+      "lon": 71.303766,
+      "x_utm": 661185.0,
+      "y_utm": 5667060.0,
+      "area_ha": 8.82,
+      "mean_lst_c": 31.75,
+      "mean_ndvi": 0.768,
+      "betweenness_centrality": 0.0011,
+      "degree_centrality": 0.0238
+    },
+    {
+      "node_id": "GBI-034",
+      "name": "Suburban Water Corridor #34",
+      "node_type": "blue_water",
+      "district": "Suburban",
+      "lat": 51.12735,
+      "lon": 71.542142,
+      "x_utm": 677880.0,
+      "y_utm": 5667060.0,
+      "area_ha": 8.82,
+      "mean_lst_c": 39.28,
+      "mean_ndvi": 0.369,
+      "betweenness_centrality": 0.0011,
+      "degree_centrality": 0.0595
+    },
+    {
+      "node_id": "GBI-035",
+      "name": "Nura Water Corridor #35",
+      "node_type": "blue_water",
+      "district": "Nura",
+      "lat": 51.129025,
+      "lon": 71.37264,
+      "x_utm": 666015.0,
+      "y_utm": 5666850.0,
+      "area_ha": 8.82,
+      "mean_lst_c": 42.32,
+      "mean_ndvi": 0.179,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0119
+    },
+    {
+      "node_id": "GBI-037",
+      "name": "Suburban Water Corridor #37",
+      "node_type": "blue_water",
+      "district": "Suburban",
+      "lat": 51.123217,
+      "lon": 71.558423,
+      "x_utm": 679035.0,
+      "y_utm": 5666640.0,
+      "area_ha": 8.82,
+      "mean_lst_c": 36.04,
+      "mean_ndvi": 0.651,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0357
+    },
+    {
+      "node_id": "GBI-040",
+      "name": "Nura Water Corridor #40",
+      "node_type": "blue_water",
+      "district": "Nura",
+      "lat": 51.117137,
+      "lon": 71.306013,
+      "x_utm": 661395.0,
+      "y_utm": 5665380.0,
+      "area_ha": 8.82,
+      "mean_lst_c": 32.18,
+      "mean_ndvi": 0.75,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0119
+    },
+    {
+      "node_id": "GBI-048",
+      "name": "Yesil Water Corridor #48",
+      "node_type": "blue_water",
+      "district": "Yesil",
+      "lat": 51.096915,
+      "lon": 71.463982,
+      "x_utm": 672525.0,
+      "y_utm": 5663490.0,
+      "area_ha": 8.82,
+      "mean_lst_c": 36.78,
+      "mean_ndvi": 0.168,
+      "betweenness_centrality": 0.0083,
+      "degree_centrality": 0.0714
+    },
+    {
+      "node_id": "GBI-055",
+      "name": "Nura Water Corridor #55",
+      "node_type": "blue_water",
+      "district": "Nura",
+      "lat": 51.063949,
+      "lon": 71.321352,
+      "x_utm": 662655.0,
+      "y_utm": 5659500.0,
+      "area_ha": 8.82,
+      "mean_lst_c": 35.99,
+      "mean_ndvi": 0.697,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0
+    },
+    {
+      "node_id": "GBI-065",
+      "name": "Baikonur Green Patch #65",
+      "node_type": "green_patch",
+      "district": "Baikonur",
+      "lat": 51.218185,
+      "lon": 71.399779,
+      "x_utm": 667590.0,
+      "y_utm": 5676825.0,
+      "area_ha": 8.82,
+      "mean_lst_c": 44.15,
+      "mean_ndvi": 0.309,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0119
+    },
+    {
+      "node_id": "GBI-068",
+      "name": "Baikonur Green Patch #68",
+      "node_type": "green_patch",
+      "district": "Baikonur",
+      "lat": 51.205995,
+      "lon": 71.441238,
+      "x_utm": 670530.0,
+      "y_utm": 5675565.0,
+      "area_ha": 8.82,
+      "mean_lst_c": 43.04,
+      "mean_ndvi": 0.237,
+      "betweenness_centrality": 0.0014,
+      "degree_centrality": 0.0238
+    },
+    {
+      "node_id": "GBI-076",
+      "name": "Saryarka Green Patch #76",
+      "node_type": "green_patch",
+      "district": "Saryarka",
+      "lat": 51.18568,
+      "lon": 71.325962,
+      "x_utm": 662550.0,
+      "y_utm": 5673045.0,
+      "area_ha": 8.82,
+      "mean_lst_c": 43.07,
+      "mean_ndvi": 0.325,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0
+    },
+    {
+      "node_id": "GBI-077",
+      "name": "Baikonur Green Patch #77",
+      "node_type": "green_patch",
+      "district": "Baikonur",
+      "lat": 51.183166,
+      "lon": 71.449047,
+      "x_utm": 671160.0,
+      "y_utm": 5673045.0,
+      "area_ha": 8.82,
+      "mean_lst_c": 43.22,
+      "mean_ndvi": 0.243,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0238
+    },
+    {
+      "node_id": "GBI-078",
+      "name": "Saryarka Green Patch #78",
+      "node_type": "green_patch",
+      "district": "Saryarka",
+      "lat": 51.181469,
+      "lon": 71.439942,
+      "x_utm": 670530.0,
+      "y_utm": 5672835.0,
+      "area_ha": 8.82,
+      "mean_lst_c": 41.66,
+      "mean_ndvi": 0.32,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0238
+    },
+    {
+      "node_id": "GBI-079",
+      "name": "Saryarka Green Patch #79",
+      "node_type": "green_patch",
+      "district": "Saryarka",
+      "lat": 51.178688,
+      "lon": 71.391717,
+      "x_utm": 667170.0,
+      "y_utm": 5672415.0,
+      "area_ha": 8.82,
+      "mean_lst_c": 41.97,
+      "mean_ndvi": 0.323,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0119
+    },
+    {
+      "node_id": "GBI-080",
+      "name": "Almaty Green Patch #80",
+      "node_type": "green_patch",
+      "district": "Almaty",
+      "lat": 51.172822,
+      "lon": 71.535629,
+      "x_utm": 677250.0,
+      "y_utm": 5672100.0,
+      "area_ha": 8.82,
+      "mean_lst_c": 40.17,
+      "mean_ndvi": 0.18,
+      "betweenness_centrality": 0.0,
+      "degree_centrality": 0.0119
+    },
+    {
+      "node_id": "GBI-081",
+      "name": "Almaty Green Patch #81",
+      "node_type": "green_patch",
+      "district": "Almaty",
+      "lat": 51.163681,
+      "lon": 71.521611,
+      "x_utm": 676305.0,
+      "y_utm": 5671050.0,
+      "area_ha": 8.82,
+      "mean_lst_c": 41.54,
+      "mean_ndvi": 0.167,
+      "betweenness_centrality": 0.0006,
+      "degree_centrality": 0.0238
+    },
+    {
+      "node_id": "GBI-082",
+      "name": "Saryarka Green Patch #82",
+      "node_type": "green_patch",
+      "district": "Saryarka",
+      "lat": 51.165481,
+      "lon": 71.391033,
+      "x_utm": 667170.0,
+      "y_utm": 5670945.0,
+      "area_ha": 8.82,
+      "mean_lst_c": 39.5,
+      "mean_ndvi": 0.119,
+      "betweenness_centrality": 0.0011,
+      "degree_centrality": 0.0357
+    }
+  ],
+  "edges": [
+    {
+      "source": "GBI-062",
+      "target": "GBI-014",
+      "source_coords": [
+        51.213961,
+        71.473383
+      ],
+      "target_coords": [
+        51.211427,
+        71.468725
+      ],
+      "distance_m": 433.2,
+      "resistance": 433.2
+    },
+    {
+      "source": "GBI-062",
+      "target": "GBI-069",
+      "source_coords": [
+        51.213961,
+        71.473383
+      ],
+      "target_coords": [
+        51.202566,
+        71.469617
+      ],
+      "distance_m": 1297.6,
+      "resistance": 1398.3
+    },
+    {
+      "source": "GBI-062",
+      "target": "GBI-066",
+      "source_coords": [
+        51.213961,
+        71.473383
+      ],
+      "target_coords": [
+        51.206442,
+        71.479848
+      ],
+      "distance_m": 952.6,
+      "resistance": 1003.9
+    },
+    {
+      "source": "GBI-062",
+      "target": "GBI-011",
+      "source_coords": [
+        51.213961,
+        71.473383
+      ],
+      "target_coords": [
+        51.21983,
+        71.457008
+      ],
+      "distance_m": 1316.8,
+      "resistance": 1323.5
+    },
+    {
+      "source": "GBI-072",
+      "target": "GBI-023",
+      "source_coords": [
+        51.164269,
+        71.357845
+      ],
+      "target_coords": [
+        51.160759,
+        71.37552
+      ],
+      "distance_m": 1296.4,
+      "resistance": 1349.7
+    },
+    {
+      "source": "GBI-075",
+      "target": "GBI-027",
+      "source_coords": [
+        51.159424,
+        71.478244
+      ],
+      "target_coords": [
+        51.155276,
+        71.458081
+      ],
+      "distance_m": 1484.2,
+      "resistance": 3792.3
+    },
+    {
+      "source": "GBI-086",
+      "target": "GBI-095",
+      "source_coords": [
+        51.118943,
+        71.560791
+      ],
+      "target_coords": [
+        51.131914,
+        71.549397
+      ],
+      "distance_m": 1648.7,
+      "resistance": 1878.5
+    },
+    {
+      "source": "GBI-086",
+      "target": "GBI-034",
+      "source_coords": [
+        51.118943,
+        71.560791
+      ],
+      "target_coords": [
+        51.12735,
+        71.542142
+      ],
+      "distance_m": 1606.0,
+      "resistance": 1822.9
+    },
+    {
+      "source": "GBI-086",
+      "target": "GBI-037",
+      "source_coords": [
+        51.118943,
+        71.560791
+      ],
+      "target_coords": [
+        51.123217,
+        71.558423
+      ],
+      "distance_m": 503.5,
+      "resistance": 503.5
+    },
+    {
+      "source": "GBI-025",
+      "target": "GBI-110",
+      "source_coords": [
+        51.120429,
+        71.472852
+      ],
+      "target_coords": [
+        51.104604,
+        71.470391
+      ],
+      "distance_m": 1769.9,
+      "resistance": 4079.9
+    },
+    {
+      "source": "GBI-025",
+      "target": "GBI-098",
+      "source_coords": [
+        51.120429,
+        71.472852
+      ],
+      "target_coords": [
+        51.124438,
+        71.457534
+      ],
+      "distance_m": 1162.3,
+      "resistance": 2083.9
+    },
+    {
+      "source": "GBI-025",
+      "target": "GBI-100",
+      "source_coords": [
+        51.120429,
+        71.472852
+      ],
+      "target_coords": [
+        51.119046,
+        71.489168
+      ],
+      "distance_m": 1151.5,
+      "resistance": 2574.5
+    },
+    {
+      "source": "GBI-025",
+      "target": "GBI-105",
+      "source_coords": [
+        51.120429,
+        71.472852
+      ],
+      "target_coords": [
+        51.111317,
+        71.452746
+      ],
+      "distance_m": 1736.4,
+      "resistance": 4555.0
+    },
+    {
+      "source": "GBI-022",
+      "target": "GBI-091",
+      "source_coords": [
+        51.149071,
+        71.314368
+      ],
+      "target_coords": [
+        51.137451,
+        71.305524
+      ],
+      "distance_m": 1433.2,
+      "resistance": 1433.2
+    },
+    {
+      "source": "GBI-022",
+      "target": "GBI-083",
+      "source_coords": [
+        51.149071,
+        71.314368
+      ],
+      "target_coords": [
+        51.162157,
+        71.305754
+      ],
+      "distance_m": 1575.4,
+      "resistance": 1575.4
+    },
+    {
+      "source": "GBI-022",
+      "target": "GBI-026",
+      "source_coords": [
+        51.149071,
+        71.314368
+      ],
+      "target_coords": [
+        51.158411,
+        71.320085
+      ],
+      "distance_m": 1113.2,
+      "resistance": 1113.2
+    },
+    {
+      "source": "GBI-036",
+      "target": "GBI-108",
+      "source_coords": [
+        51.108629,
+        71.37821
+      ],
+      "target_coords": [
+        51.106999,
+        71.387638
+      ],
+      "distance_m": 684.7,
+      "resistance": 684.7
+    },
+    {
+      "source": "GBI-036",
+      "target": "GBI-111",
+      "source_coords": [
+        51.108629,
+        71.37821
+      ],
+      "target_coords": [
+        51.106211,
+        71.364471
+      ],
+      "distance_m": 999.1,
+      "resistance": 999.1
+    },
+    {
+      "source": "GBI-023",
+      "target": "GBI-028",
+      "source_coords": [
+        51.160759,
+        71.37552
+      ],
+      "target_coords": [
+        51.153377,
+        71.397915
+      ],
+      "distance_m": 1768.9,
+      "resistance": 1928.5
+    },
+    {
+      "source": "GBI-023",
+      "target": "GBI-082",
+      "source_coords": [
+        51.160759,
+        71.37552
+      ],
+      "target_coords": [
+        51.165481,
+        71.391033
+      ],
+      "distance_m": 1205.5,
+      "resistance": 1911.1
+    },
+    {
+      "source": "GBI-119",
+      "target": "GBI-050",
+      "source_coords": [
+        51.08069,
+        71.480961
+      ],
+      "target_coords": [
+        51.089313,
+        71.481073
+      ],
+      "distance_m": 959.3,
+      "resistance": 1091.2
+    },
+    {
+      "source": "GBI-092",
+      "target": "GBI-098",
+      "source_coords": [
+        51.136643,
+        71.453029
+      ],
+      "target_coords": [
+        51.124438,
+        71.457534
+      ],
+      "distance_m": 1393.9,
+      "resistance": 2618.7
+    },
+    {
+      "source": "GBI-092",
+      "target": "GBI-097",
+      "source_coords": [
+        51.136643,
+        71.453029
+      ],
+      "target_coords": [
+        51.128295,
+        71.431134
+      ],
+      "distance_m": 1792.0,
+      "resistance": 3778.5
+    },
+    {
+      "source": "GBI-106",
+      "target": "GBI-044",
+      "source_coords": [
+        51.105967,
+        71.443662
+      ],
+      "target_coords": [
+        51.105695,
+        71.420447
+      ],
+      "distance_m": 1626.2,
+      "resistance": 4518.8
+    },
+    {
+      "source": "GBI-106",
+      "target": "GBI-103",
+      "source_coords": [
+        51.105967,
+        71.443662
+      ],
+      "target_coords": [
+        51.115907,
+        71.443987
+      ],
+      "distance_m": 1106.1,
+      "resistance": 2009.1
+    },
+    {
+      "source": "GBI-106",
+      "target": "GBI-105",
+      "source_coords": [
+        51.105967,
+        71.443662
+      ],
+      "target_coords": [
+        51.111317,
+        71.452746
+      ],
+      "distance_m": 871.2,
+      "resistance": 1182.9
+    },
+    {
+      "source": "GBI-106",
+      "target": "GBI-048",
+      "source_coords": [
+        51.105967,
+        71.443662
+      ],
+      "target_coords": [
+        51.096915,
+        71.463982
+      ],
+      "distance_m": 1743.4,
+      "resistance": 3160.1
+    },
+    {
+      "source": "GBI-110",
+      "target": "GBI-114",
+      "source_coords": [
+        51.104604,
+        71.470391
+      ],
+      "target_coords": [
+        51.097255,
+        71.492497
+      ],
+      "distance_m": 1751.0,
+      "resistance": 1864.6
+    },
+    {
+      "source": "GBI-110",
+      "target": "GBI-112",
+      "source_coords": [
+        51.104604,
+        71.470391
+      ],
+      "target_coords": [
+        51.101227,
+        71.483336
+      ],
+      "distance_m": 981.4,
+      "resistance": 1054.4
+    },
+    {
+      "source": "GBI-110",
+      "target": "GBI-116",
+      "source_coords": [
+        51.104604,
+        71.470391
+      ],
+      "target_coords": [
+        51.093613,
+        71.463807
+      ],
+      "distance_m": 1306.8,
+      "resistance": 2063.3
+    },
+    {
+      "source": "GBI-110",
+      "target": "GBI-105",
+      "source_coords": [
+        51.104604,
+        71.470391
+      ],
+      "target_coords": [
+        51.111317,
+        71.452746
+      ],
+      "distance_m": 1443.8,
+      "resistance": 2005.9
+    },
+    {
+      "source": "GBI-110",
+      "target": "GBI-048",
+      "source_coords": [
+        51.104604,
+        71.470391
+      ],
+      "target_coords": [
+        51.096915,
+        71.463982
+      ],
+      "distance_m": 966.1,
+      "resistance": 1431.1
+    },
+    {
+      "source": "GBI-115",
+      "target": "GBI-108",
+      "source_coords": [
+        51.09198,
+        71.383201
+      ],
+      "target_coords": [
+        51.106999,
+        71.387638
+      ],
+      "distance_m": 1699.5,
+      "resistance": 1746.6
+    },
+    {
+      "source": "GBI-115",
+      "target": "GBI-120",
+      "source_coords": [
+        51.09198,
+        71.383201
+      ],
+      "target_coords": [
+        51.081367,
+        71.394188
+      ],
+      "distance_m": 1409.4,
+      "resistance": 2267.9
+    },
+    {
+      "source": "GBI-074",
+      "target": "GBI-069",
+      "source_coords": [
+        51.19216,
+        71.455535
+      ],
+      "target_coords": [
+        51.202566,
+        71.469617
+      ],
+      "distance_m": 1519.6,
+      "resistance": 4793.8
+    },
+    {
+      "source": "GBI-074",
+      "target": "GBI-071",
+      "source_coords": [
+        51.19216,
+        71.455535
+      ],
+      "target_coords": [
+        51.201499,
+        71.44551
+      ],
+      "distance_m": 1253.2,
+      "resistance": 3588.1
+    },
+    {
+      "source": "GBI-074",
+      "target": "GBI-077",
+      "source_coords": [
+        51.19216,
+        71.455535
+      ],
+      "target_coords": [
+        51.183166,
+        71.449047
+      ],
+      "distance_m": 1098.5,
+      "resistance": 3176.0
+    },
+    {
+      "source": "GBI-074",
+      "target": "GBI-078",
+      "source_coords": [
+        51.19216,
+        71.455535
+      ],
+      "target_coords": [
+        51.181469,
+        71.439942
+      ],
+      "distance_m": 1613.4,
+      "resistance": 4578.9
+    },
+    {
+      "source": "GBI-107",
+      "target": "GBI-104",
+      "source_coords": [
+        51.106299,
+        71.518485
+      ],
+      "target_coords": [
+        51.114696,
+        71.515941
+      ],
+      "distance_m": 951.0,
+      "resistance": 1229.0
+    },
+    {
+      "source": "GBI-107",
+      "target": "GBI-041",
+      "source_coords": [
+        51.106299,
+        71.518485
+      ],
+      "target_coords": [
+        51.111281,
+        71.525357
+      ],
+      "distance_m": 734.1,
+      "resistance": 881.8
+    },
+    {
+      "source": "GBI-114",
+      "target": "GBI-112",
+      "source_coords": [
+        51.097255,
+        71.492497
+      ],
+      "target_coords": [
+        51.101227,
+        71.483336
+      ],
+      "distance_m": 779.1,
+      "resistance": 1094.7
+    },
+    {
+      "source": "GBI-114",
+      "target": "GBI-050",
+      "source_coords": [
+        51.097255,
+        71.492497
+      ],
+      "target_coords": [
+        51.089313,
+        71.481073
+      ],
+      "distance_m": 1192.1,
+      "resistance": 3093.7
+    },
+    {
+      "source": "GBI-014",
+      "target": "GBI-069",
+      "source_coords": [
+        51.211427,
+        71.468725
+      ],
+      "target_coords": [
+        51.202566,
+        71.469617
+      ],
+      "distance_m": 987.8,
+      "resistance": 1102.9
+    },
+    {
+      "source": "GBI-014",
+      "target": "GBI-066",
+      "source_coords": [
+        51.211427,
+        71.468725
+      ],
+      "target_coords": [
+        51.206442,
+        71.479848
+      ],
+      "distance_m": 954.9,
+      "resistance": 1020.3
+    },
+    {
+      "source": "GBI-014",
+      "target": "GBI-011",
+      "source_coords": [
+        51.211427,
+        71.468725
+      ],
+      "target_coords": [
+        51.21983,
+        71.457008
+      ],
+      "distance_m": 1242.6,
+      "resistance": 1246.9
+    },
+    {
+      "source": "GBI-085",
+      "target": "GBI-084",
+      "source_coords": [
+        51.150213,
+        71.536983
+      ],
+      "target_coords": [
+        51.156017,
+        71.541215
+      ],
+      "distance_m": 710.3,
+      "resistance": 1257.0
+    },
+    {
+      "source": "GBI-098",
+      "target": "GBI-103",
+      "source_coords": [
+        51.124438,
+        71.457534
+      ],
+      "target_coords": [
+        51.115907,
+        71.443987
+      ],
+      "distance_m": 1341.7,
+      "resistance": 1740.4
+    },
+    {
+      "source": "GBI-098",
+      "target": "GBI-105",
+      "source_coords": [
+        51.124438,
+        71.457534
+      ],
+      "target_coords": [
+        51.111317,
+        71.452746
+      ],
+      "distance_m": 1497.6,
+      "resistance": 3451.0
+    },
+    {
+      "source": "GBI-109",
+      "target": "GBI-044",
+      "source_coords": [
+        51.106023,
+        71.416764
+      ],
+      "target_coords": [
+        51.105695,
+        71.420447
+      ],
+      "distance_m": 260.5,
+      "resistance": 292.5
+    },
+    {
+      "source": "GBI-003",
+      "target": "GBI-002",
+      "source_coords": [
+        51.239304,
+        71.518223
+      ],
+      "target_coords": [
+        51.239787,
+        71.495683
+      ],
+      "distance_m": 1575.0,
+      "resistance": 1575.0
+    },
+    {
+      "source": "GBI-060",
+      "target": "GBI-059",
+      "source_coords": [
+        51.049222,
+        71.452834
+      ],
+      "target_coords": [
+        51.053761,
+        71.441312
+      ],
+      "distance_m": 952.7,
+      "resistance": 1151.3
+    },
+    {
+      "source": "GBI-091",
+      "target": "GBI-033",
+      "source_coords": [
+        51.137451,
+        71.305524
+      ],
+      "target_coords": [
+        51.132292,
+        71.303766
+      ],
+      "distance_m": 587.0,
+      "resistance": 605.8
+    },
+    {
+      "source": "GBI-093",
+      "target": "GBI-094",
+      "source_coords": [
+        51.134327,
+        71.525264
+      ],
+      "target_coords": [
+        51.128763,
+        71.533001
+      ],
+      "distance_m": 822.4,
+      "resistance": 2230.1
+    },
+    {
+      "source": "GBI-093",
+      "target": "GBI-095",
+      "source_coords": [
+        51.134327,
+        71.525264
+      ],
+      "target_coords": [
+        51.131914,
+        71.549397
+      ],
+      "distance_m": 1710.4,
+      "resistance": 3830.7
+    },
+    {
+      "source": "GBI-093",
+      "target": "GBI-030",
+      "source_coords": [
+        51.134327,
+        71.525264
+      ],
+      "target_coords": [
+        51.141094,
+        71.503365
+      ],
+      "distance_m": 1707.6,
+      "resistance": 5496.5
+    },
+    {
+      "source": "GBI-093",
+      "target": "GBI-034",
+      "source_coords": [
+        51.134327,
+        71.525264
+      ],
+      "target_coords": [
+        51.12735,
+        71.542142
+      ],
+      "distance_m": 1413.6,
+      "resistance": 4025.3
+    },
+    {
+      "source": "GBI-108",
+      "target": "GBI-111",
+      "source_coords": [
+        51.106999,
+        71.387638
+      ],
+      "target_coords": [
+        51.106211,
+        71.364471
+      ],
+      "distance_m": 1624.8,
+      "resistance": 1624.8
+    },
+    {
+      "source": "GBI-112",
+      "target": "GBI-050",
+      "source_coords": [
+        51.101227,
+        71.483336
+      ],
+      "target_coords": [
+        51.089313,
+        71.481073
+      ],
+      "distance_m": 1334.9,
+      "resistance": 3061.0
+    },
+    {
+      "source": "GBI-112",
+      "target": "GBI-116",
+      "source_coords": [
+        51.101227,
+        71.483336
+      ],
+      "target_coords": [
+        51.093613,
+        71.463807
+      ],
+      "distance_m": 1609.0,
+      "resistance": 2377.2
+    },
+    {
+      "source": "GBI-112",
+      "target": "GBI-048",
+      "source_coords": [
+        51.101227,
+        71.483336
+      ],
+      "target_coords": [
+        51.096915,
+        71.463982
+      ],
+      "distance_m": 1438.1,
+      "resistance": 1765.9
+    },
+    {
+      "source": "GBI-122",
+      "target": "GBI-120",
+      "source_coords": [
+        51.070744,
+        71.405631
+      ],
+      "target_coords": [
+        51.081367,
+        71.394188
+      ],
+      "distance_m": 1428.2,
+      "resistance": 1968.8
+    },
+    {
+      "source": "GBI-094",
+      "target": "GBI-095",
+      "source_coords": [
+        51.128763,
+        71.533001
+      ],
+      "target_coords": [
+        51.131914,
+        71.549397
+      ],
+      "distance_m": 1200.1,
+      "resistance": 2683.3
+    },
+    {
+      "source": "GBI-094",
+      "target": "GBI-034",
+      "source_coords": [
+        51.128763,
+        71.533001
+      ],
+      "target_coords": [
+        51.12735,
+        71.542142
+      ],
+      "distance_m": 659.0,
+      "resistance": 1612.8
+    },
+    {
+      "source": "GBI-050",
+      "target": "GBI-116",
+      "source_coords": [
+        51.089313,
+        71.481073
+      ],
+      "target_coords": [
+        51.093613,
+        71.463807
+      ],
+      "distance_m": 1300.8,
+      "resistance": 2490.5
+    },
+    {
+      "source": "GBI-050",
+      "target": "GBI-048",
+      "source_coords": [
+        51.089313,
+        71.481073
+      ],
+      "target_coords": [
+        51.096915,
+        71.463982
+      ],
+      "distance_m": 1465.8,
+      "resistance": 2776.7
+    },
+    {
+      "source": "GBI-083",
+      "target": "GBI-026",
+      "source_coords": [
+        51.162157,
+        71.305754
+      ],
+      "target_coords": [
+        51.158411,
+        71.320085
+      ],
+      "distance_m": 1085.6,
+      "resistance": 1085.6
+    },
+    {
+      "source": "GBI-095",
+      "target": "GBI-034",
+      "source_coords": [
+        51.131914,
+        71.549397
+      ],
+      "target_coords": [
+        51.12735,
+        71.542142
+      ],
+      "distance_m": 718.1,
+      "resistance": 1089.6
+    },
+    {
+      "source": "GBI-095",
+      "target": "GBI-037",
+      "source_coords": [
+        51.131914,
+        71.549397
+      ],
+      "target_coords": [
+        51.123217,
+        71.558423
+      ],
+      "distance_m": 1155.5,
+      "resistance": 1434.5
+    },
+    {
+      "source": "GBI-104",
+      "target": "GBI-041",
+      "source_coords": [
+        51.114696,
+        71.515941
+      ],
+      "target_coords": [
+        51.111281,
+        71.525357
+      ],
+      "distance_m": 760.9,
+      "resistance": 1107.7
+    },
+    {
+      "source": "GBI-047",
+      "target": "GBI-111",
+      "source_coords": [
+        51.100545,
+        71.351983
+      ],
+      "target_coords": [
+        51.106211,
+        71.364471
+      ],
+      "distance_m": 1078.1,
+      "resistance": 1078.1
+    },
+    {
+      "source": "GBI-063",
+      "target": "GBI-065",
+      "source_coords": [
+        51.225659,
+        71.380616
+      ],
+      "target_coords": [
+        51.218185,
+        71.399779
+      ],
+      "distance_m": 1575.9,
+      "resistance": 2913.0
+    },
+    {
+      "source": "GBI-069",
+      "target": "GBI-066",
+      "source_coords": [
+        51.202566,
+        71.469617
+      ],
+      "target_coords": [
+        51.206442,
+        71.479848
+      ],
+      "distance_m": 834.9,
+      "resistance": 929.6
+    },
+    {
+      "source": "GBI-069",
+      "target": "GBI-071",
+      "source_coords": [
+        51.202566,
+        71.469617
+      ],
+      "target_coords": [
+        51.201499,
+        71.44551
+      ],
+      "distance_m": 1689.1,
+      "resistance": 4691.5
+    },
+    {
+      "source": "GBI-090",
+      "target": "GBI-028",
+      "source_coords": [
+        51.14063,
+        71.405511
+      ],
+      "target_coords": [
+        51.153377,
+        71.397915
+      ],
+      "distance_m": 1514.4,
+      "resistance": 4185.0
+    },
+    {
+      "source": "GBI-097",
+      "target": "GBI-103",
+      "source_coords": [
+        51.128295,
+        71.431134
+      ],
+      "target_coords": [
+        51.115907,
+        71.443987
+      ],
+      "distance_m": 1645.8,
+      "resistance": 4815.8
+    },
+    {
+      "source": "GBI-116",
+      "target": "GBI-048",
+      "source_coords": [
+        51.093613,
+        71.463807
+      ],
+      "target_coords": [
+        51.096915,
+        71.463982
+      ],
+      "distance_m": 367.5,
+      "resistance": 482.8
+    },
+    {
+      "source": "GBI-028",
+      "target": "GBI-082",
+      "source_coords": [
+        51.153377,
+        71.397915
+      ],
+      "target_coords": [
+        51.165481,
+        71.391033
+      ],
+      "distance_m": 1429.9,
+      "resistance": 2090.1
+    },
+    {
+      "source": "GBI-032",
+      "target": "GBI-035",
+      "source_coords": [
+        51.137454,
+        71.376075
+      ],
+      "target_coords": [
+        51.129025,
+        71.37264
+      ],
+      "distance_m": 968.1,
+      "resistance": 1392.9
+    },
+    {
+      "source": "GBI-071",
+      "target": "GBI-068",
+      "source_coords": [
+        51.201499,
+        71.44551
+      ],
+      "target_coords": [
+        51.205995,
+        71.441238
+      ],
+      "distance_m": 582.5,
+      "resistance": 1554.5
+    },
+    {
+      "source": "GBI-084",
+      "target": "GBI-081",
+      "source_coords": [
+        51.156017,
+        71.541215
+      ],
+      "target_coords": [
+        51.163681,
+        71.521611
+      ],
+      "distance_m": 1614.9,
+      "resistance": 3427.0
+    },
+    {
+      "source": "GBI-103",
+      "target": "GBI-105",
+      "source_coords": [
+        51.115907,
+        71.443987
+      ],
+      "target_coords": [
+        51.111317,
+        71.452746
+      ],
+      "distance_m": 798.1,
+      "resistance": 1056.8
+    },
+    {
+      "source": "GBI-105",
+      "target": "GBI-048",
+      "source_coords": [
+        51.111317,
+        71.452746
+      ],
+      "target_coords": [
+        51.096915,
+        71.463982
+      ],
+      "distance_m": 1785.0,
+      "resistance": 3057.8
+    },
+    {
+      "source": "GBI-011",
+      "target": "GBI-012",
+      "source_coords": [
+        51.21983,
+        71.457008
+      ],
+      "target_coords": [
+        51.218352,
+        71.437381
+      ],
+      "distance_m": 1381.1,
+      "resistance": 1397.6
+    },
+    {
+      "source": "GBI-012",
+      "target": "GBI-068",
+      "source_coords": [
+        51.218352,
+        71.437381
+      ],
+      "target_coords": [
+        51.205995,
+        71.441238
+      ],
+      "distance_m": 1400.9,
+      "resistance": 2347.7
+    },
+    {
+      "source": "GBI-033",
+      "target": "GBI-040",
+      "source_coords": [
+        51.132292,
+        71.303766
+      ],
+      "target_coords": [
+        51.117137,
+        71.306013
+      ],
+      "distance_m": 1693.1,
+      "resistance": 1748.3
+    },
+    {
+      "source": "GBI-034",
+      "target": "GBI-037",
+      "source_coords": [
+        51.12735,
+        71.542142
+      ],
+      "target_coords": [
+        51.123217,
+        71.558423
+      ],
+      "distance_m": 1229.0,
+      "resistance": 1557.0
+    },
+    {
+      "source": "GBI-077",
+      "target": "GBI-078",
+      "source_coords": [
+        51.183166,
+        71.449047
+      ],
+      "target_coords": [
+        51.181469,
+        71.439942
+      ],
+      "distance_m": 664.1,
+      "resistance": 1982.0
+    },
+    {
+      "source": "GBI-079",
+      "target": "GBI-082",
+      "source_coords": [
+        51.178688,
+        71.391717
+      ],
+      "target_coords": [
+        51.165481,
+        71.391033
+      ],
+      "distance_m": 1470.0,
+      "resistance": 4402.3
+    },
+    {
+      "source": "GBI-080",
+      "target": "GBI-081",
+      "source_coords": [
+        51.172822,
+        71.535629
+      ],
+      "target_coords": [
+        51.163681,
+        71.521611
+      ],
+      "distance_m": 1412.6,
+      "resistance": 3232.2
+    }
+  ]
+}
