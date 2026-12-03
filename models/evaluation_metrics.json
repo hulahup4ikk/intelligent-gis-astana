@@ -1,0 +1,170 @@
+{
+  "dataset": {
+    "total_parcels": 9553,
+    "spatial_blocks_5km": 20,
+    "ref_green_lst_train_c": 35.581,
+    "ref_green_lst_2026_c": 37.98
+  },
+  "spatial_cv_5fold": {
+    "baseline_hist_mean": {
+      "r2": -0.0121,
+      "rmse_c": 2.925,
+      "mae_c": 2.226
+    },
+    "baseline_ols_ndvi_water": {
+      "r2": 0.3242,
+      "rmse_c": 2.391,
+      "mae_c": 1.709
+    },
+    "ols_all_features": {
+      "r2": 0.7419,
+      "rmse_c": 1.477,
+      "mae_c": 1.053
+    },
+    "random_forest": {
+      "r2": 0.773,
+      "rmse_c": 1.385,
+      "mae_c": 0.982
+    },
+    "lightgbm": {
+      "r2": 0.7667,
+      "rmse_c": 1.405,
+      "mae_c": 0.996
+    }
+  },
+  "spatial_cv_folds": [
+    {
+      "fold": 1,
+      "n_val_parcels": 1871,
+      "n_val_blocks": 4,
+      "lightgbm": {
+        "r2": 0.8277,
+        "rmse_c": 1.142,
+        "mae_c": 0.883
+      }
+    },
+    {
+      "fold": 2,
+      "n_val_parcels": 1879,
+      "n_val_blocks": 4,
+      "lightgbm": {
+        "r2": 0.7312,
+        "rmse_c": 1.335,
+        "mae_c": 0.983
+      }
+    },
+    {
+      "fold": 3,
+      "n_val_parcels": 1887,
+      "n_val_blocks": 4,
+      "lightgbm": {
+        "r2": 0.7442,
+        "rmse_c": 1.138,
+        "mae_c": 0.885
+      }
+    },
+    {
+      "fold": 4,
+      "n_val_parcels": 2068,
+      "n_val_blocks": 4,
+      "lightgbm": {
+        "r2": 0.8268,
+        "rmse_c": 1.57,
+        "mae_c": 1.146
+      }
+    },
+    {
+      "fold": 5,
+      "n_val_parcels": 1848,
+      "n_val_blocks": 4,
+      "lightgbm": {
+        "r2": 0.5932,
+        "rmse_c": 1.728,
+        "mae_c": 1.067
+      }
+    }
+  ],
+  "temporal_holdout_2026": {
+    "r2": 0.7131,
+    "rmse_c": 1.744,
+    "mae_c": 1.372
+  },
+  "acceptance_checks": {
+    "r2_ge_0_75": true,
+    "rmse_le_1_8": true,
+    "mae_le_1_4": true,
+    "rmse_reduction_vs_hist_mean_pct": 52.0,
+    "rmse_reduction_vs_ols_pct": 41.2,
+    "r2_gain_vs_ols": 0.4425
+  },
+  "feature_importances": [
+    {
+      "feature": "albedo",
+      "importance_pct": 11.65
+    },
+    {
+      "feature": "ndvi",
+      "importance_pct": 10.73
+    },
+    {
+      "feature": "dist_water_m",
+      "importance_pct": 8.37
+    },
+    {
+      "feature": "nbr_tree_5",
+      "importance_pct": 8.12
+    },
+    {
+      "feature": "ndwi",
+      "importance_pct": 7.16
+    },
+    {
+      "feature": "nbr_built_5",
+      "importance_pct": 6.95
+    },
+    {
+      "feature": "nbr_water_3",
+      "importance_pct": 6.28
+    },
+    {
+      "feature": "grass_frac",
+      "importance_pct": 5.43
+    },
+    {
+      "feature": "dist_park_m",
+      "importance_pct": 5.16
+    },
+    {
+      "feature": "nbr_tree_3",
+      "importance_pct": 5.11
+    },
+    {
+      "feature": "ndbi",
+      "importance_pct": 4.67
+    },
+    {
+      "feature": "crop_frac",
+      "importance_pct": 4.16
+    },
+    {
+      "feature": "nbr_built_3",
+      "importance_pct": 4.02
+    },
+    {
+      "feature": "bare_frac",
+      "importance_pct": 3.7
+    },
+    {
+      "feature": "tree_frac",
+      "importance_pct": 3.05
+    },
+    {
+      "feature": "built_frac",
+      "importance_pct": 2.93
+    },
+    {
+      "feature": "water_frac",
+      "importance_pct": 2.5
+    }
+  ]
+}
