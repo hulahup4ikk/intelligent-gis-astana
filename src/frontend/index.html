@@ -1103,7 +1103,8 @@
       const ev = metricsData.evaluation;
       const cv = ev.spatial_cv_5fold;
       const ho = ev.temporal_holdout_2026;
-      let html = `<p>Dataset: <b>${ev.dataset.total_parcels.toLocaleString()}</b> Astana parcels (210m × 210m) across <b>${ev.dataset.spatial_blocks_5km}</b> spatial blocks (5 km × 5 km), 12 cloud-free Landsat 8/9 scenes (2023–2026).</p>`;
+      const sceneCount = metricsData.ingestion_summary?.scenes?.length || 11;
+      let html = `<p>Dataset: <b>${ev.dataset.total_parcels.toLocaleString()}</b> Astana parcels (210m × 210m) across <b>${ev.dataset.spatial_blocks_5km}</b> spatial blocks (5 km × 5 km), ${sceneCount} cloud-free Landsat 8/9 scenes (2023–2026).</p>`;
       html += `<table><thead><tr><th>Model (5-Fold Spatial Block CV)</th><th>R²</th><th>RMSE (°C)</th><th>MAE (°C)</th></tr></thead><tbody>`;
       for (const [k, v] of Object.entries(cv)) {
         html += `<tr><td><b>${k}</b></td><td>${v.r2}</td><td>${v.rmse_c}</td><td>${v.mae_c}</td></tr>`;
