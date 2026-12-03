@@ -3,417 +3,762 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GBI-UHI Platform — Astana Urban Climate Intelligence</title>
+  <title>Metro Climate — GBI-UHI ASTANA Urban Climate Intelligence</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <style>
     :root {
-      --bg-950: #090e17;
-      --bg-900: #0f172a;
-      --bg-850: #152033;
-      --bg-800: #1e293b;
-      --border: #2b3a55;
-      --text-100: #f1f5f9;
-      --text-300: #cbd5e1;
-      --text-400: #94a3b8;
-      --emerald: #10b981;
-      --cyan: #06b6d4;
-      --amber: #f59e0b;
-      --rose: #ef4444;
+      --emerald: #00cf70;
+      --emerald-dark: #00b05e;
+      --emerald-soft: rgba(0, 207, 112, 0.14);
+      --navy: #0f172a;
+      --slate-900: #111827;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-400: #94a3b8;
+      --surface: rgba(255, 255, 255, 0.94);
+      --tile-bg: #f1f5f9;
+      --border: #e2e8f0;
+      --shadow: 0 12px 36px rgba(15, 23, 42, 0.12), 0 2px 8px rgba(15, 23, 42, 0.06);
+      --mono: "JetBrains Mono", "SFMono-Regular", Consolas, ui-monospace, monospace;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg-950);
-      color: var(--text-100);
+      color: var(--slate-900);
+      background: #e6eff4;
+      width: 100vw;
       height: 100vh;
+      overflow: hidden;
+      position: relative;
+      font-size: 13px;
+    }
+
+    #map {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+    /* Crisp, airy pastel cartographic basemap matching Metro Climate aesthetic */
+    .leaflet-tile-pane {
+      filter: saturate(42%) brightness(105%) contrast(94%);
+    }
+    .leaflet-control-zoom { display: none; }
+
+    /* Floating Glass/White Cards */
+    .panel-left {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      bottom: 16px;
+      width: 304px;
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      z-index: 900;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      font-size: 13px;
     }
-    header {
-      height: 52px;
-      background: var(--bg-900);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 16px;
-      z-index: 1000;
+    .hero-banner {
+      background: linear-gradient(135deg, #00d676 0%, #00b865 100%);
+      padding: 18px 20px 16px;
+      color: #062819;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.3px; }
-    .brand-badge {
-      background: linear-gradient(135deg, var(--emerald), var(--cyan));
-      color: #04131c;
-      padding: 4px 8px;
-      border-radius: 6px;
-      font-size: 11px;
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      opacity: 0.78;
+      margin-bottom: 4px;
+    }
+    .hero-title {
+      font-size: 24px;
       font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.5px;
+      color: #052316;
     }
-    .header-right { display: flex; align-items: center; gap: 10px; }
-    .pill {
-      background: var(--bg-800);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 11.5px;
-      color: var(--text-300);
-    }
-    .pill strong { color: var(--emerald); }
-    .btn-ghost {
-      background: var(--bg-800);
-      border: 1px solid var(--cyan);
-      color: #67e8f9;
-      border-radius: 6px;
-      padding: 5px 11px;
-      cursor: pointer;
-      font-size: 12px;
+    .hero-sub {
+      font-size: 11px;
+      margin-top: 6px;
       font-weight: 600;
+      color: rgba(5, 35, 22, 0.78);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
-    .btn-ghost:hover { background: rgba(6, 182, 212, 0.15); }
 
-    .workspace {
+    .panel-scroll {
       flex: 1;
-      display: grid;
-      grid-template-columns: 280px 1fr 340px;
-      min-height: 0;
-    }
-    aside {
-      background: var(--bg-900);
-      border-right: 1px solid var(--border);
-      padding: 12px;
       overflow-y: auto;
+      padding: 14px 18px 16px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
-    aside.right-panel { border-right: none; border-left: 1px solid var(--border); }
-    .card {
-      background: var(--bg-850);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 11px;
-    }
-    .card-title {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: var(--text-400);
-      font-weight: 700;
-      margin-bottom: 8px;
+    .section-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--slate-500);
+      text-transform: uppercase;
+      margin-bottom: 6px;
     }
-    .layer-option {
+
+    /* Layer Checklist */
+    .layer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 2px;
+      border-bottom: 1px solid #eef2f6;
+      cursor: pointer;
+      user-select: none;
+    }
+    .layer-row:last-child { border-bottom: none; }
+    .layer-left { display: flex; align-items: center; gap: 10px; font-weight: 500; color: var(--slate-900); }
+    .layer-left input {
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 4px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      cursor: pointer;
+      position: relative;
+    }
+    .layer-left input:checked {
+      background: var(--emerald);
+      border-color: var(--emerald);
+    }
+    .layer-left input:checked::after {
+      content: "";
+      position: absolute;
+      left: 4px; top: 1px;
+      width: 4px; height: 8px;
+      border: solid #052e1c;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+    .tag-mono {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--slate-400);
+    }
+
+    /* District Chips + 2x2 KPI Grid */
+    .district-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+    .d-pill {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--slate-700);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .d-pill:hover { border-color: var(--emerald); }
+    .d-pill.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .kpi-tile {
+      background: var(--tile-bg);
+      border-radius: 10px;
+      padding: 10px 11px;
+    }
+    .kpi-val {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      color: var(--slate-900);
+    }
+    .kpi-lbl {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      color: var(--slate-500);
+      margin-top: 2px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+    .legend-strip {
+      margin-top: 6px;
+      background: var(--tile-bg);
+      border-radius: 8px;
+      padding: 7px 9px;
+    }
+    .legend-bar {
+      height: 7px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2563eb, #06b6d4, #22c55e, #eab308, #f97316, #dc2626);
+    }
+    .legend-labels {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      color: var(--slate-500);
+      margin-top: 4px;
+    }
+
+    /* Top Floating Search & Action Bar */
+    .top-bar {
+      position: absolute;
+      top: 16px;
+      left: 336px;
+      right: 368px;
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .top-bar > * { pointer-events: auto; }
+    .search-pill {
+      flex: 1;
+      max-width: 360px;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.85);
+      box-shadow: var(--shadow);
+      border-radius: 999px;
+      padding: 6px 14px;
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 5px 4px;
+    }
+    .search-pill select {
+      border: none;
+      background: transparent;
+      width: 100%;
+      font-size: 12.5px;
+      color: var(--slate-700);
+      font-weight: 500;
+      outline: none;
       cursor: pointer;
-      border-radius: 4px;
     }
-    .layer-option:hover { background: rgba(255,255,255,0.04); }
-    .legend-bar {
-      height: 10px;
-      border-radius: 5px;
-      background: linear-gradient(90deg, #2563eb, #06b6d4, #22c55e, #eab308, #f97316, #dc2626);
-      margin: 6px 0 4px;
+    .pill-btn {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.9);
+      box-shadow: var(--shadow);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--slate-900);
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
-    .legend-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-400); }
+    .pill-btn:hover { background: #fff; border-color: var(--emerald); }
+    .dot-live {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--emerald);
+      display: inline-block;
+    }
 
-    .district-row {
+    /* Bottom Floating Mode Dock */
+    .bottom-dock {
+      position: absolute;
+      bottom: 20px;
+      left: calc(336px + (100vw - 336px - 368px) / 2);
+      transform: translateX(-50%);
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.9);
+      box-shadow: var(--shadow);
+      border-radius: 999px;
+      padding: 5px;
+      display: flex;
+      gap: 4px;
+      z-index: 900;
+    }
+    .dock-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: var(--slate-500);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .dock-btn:hover { color: var(--slate-900); }
+    .dock-btn.active {
+      background: var(--emerald);
+      color: #052e1c;
+    }
+
+    /* Floating Right Card */
+    .panel-right {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      bottom: 16px;
+      width: 336px;
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,0.8);
+      z-index: 900;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+    .ai-eyebrow {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--emerald-dark);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+    .right-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      margin: 2px 0 10px;
+      color: var(--slate-900);
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--tile-bg);
+      padding: 3px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--slate-500);
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background: #fff;
+      color: var(--slate-900);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .slider-block { margin-bottom: 13px; }
+    .slider-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 6px 8px;
-      border-radius: 6px;
+      margin-bottom: 5px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--slate-700);
+    }
+    .slider-val {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--emerald-dark);
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 4px;
+      background: #dbe3ec;
+      outline: none;
       cursor: pointer;
-      border: 1px solid transparent;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--emerald);
+      border: 2.5px solid #fff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    .ranked-list {
+      margin-top: 6px;
+      flex: 1;
+      overflow-y: auto;
+    }
+    .ranked-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 2px;
+      border-bottom: 1px solid #eef2f6;
+      cursor: pointer;
+    }
+    .ranked-row:hover { background: rgba(0, 207, 112, 0.05); }
+    .ranked-name { font-weight: 600; color: var(--slate-900); font-size: 12.5px; }
+    .ranked-sub { font-size: 11px; color: var(--slate-500); margin-top: 1px; }
+    .ranked-score {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--emerald-dark);
+      white-space: nowrap;
+    }
+
+    .form-field { margin-bottom: 10px; }
+    .form-field label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--slate-500);
+      text-transform: uppercase;
       margin-bottom: 4px;
     }
-    .district-row:hover { background: var(--bg-800); }
-    .district-row.active { background: rgba(16, 185, 129, 0.12); border-color: var(--emerald); }
-    .temp-tag { font-weight: 700; font-size: 12px; padding: 2px 6px; border-radius: 4px; }
-    .temp-hot { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
-    .temp-warm { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
-    .temp-mild { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
-
-    #map { width: 100%; height: 100%; background: #070b12; }
-    .leaflet-tile-pane { filter: invert(92%) hue-rotate(180deg) brightness(88%) contrast(92%) saturate(70%); }
-
-    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .tab-btn {
-      background: var(--bg-800);
-      color: var(--text-300);
-      border: 1px solid var(--border);
-      padding: 8px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 12px;
-    }
-    .tab-btn.active {
-      background: linear-gradient(135deg, rgba(16,185,129,0.22), rgba(6,182,212,0.22));
-      border-color: var(--emerald);
-      color: #fff;
-    }
-    .slider-group { margin-bottom: 10px; }
-    .slider-label { display: flex; justify-content: space-between; margin-bottom: 3px; font-size: 12px; }
-    input[type="range"] { width: 100%; accent-color: var(--emerald); cursor: pointer; }
-    select, input[type="number"] {
+    .form-field select, .form-field input[type="number"] {
       width: 100%;
-      background: var(--bg-900);
-      color: var(--text-100);
+      padding: 7px 10px;
+      border-radius: 8px;
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 6px 8px;
-      margin-top: 4px;
-      margin-bottom: 8px;
-    }
-    .btn-primary {
-      width: 100%;
-      background: linear-gradient(135deg, var(--emerald), #059669);
-      color: #03150e;
-      font-weight: 700;
-      border: none;
-      border-radius: 6px;
-      padding: 9px;
-      cursor: pointer;
+      background: #fff;
       font-size: 12.5px;
-      margin-top: 4px;
+      color: var(--slate-900);
+      font-weight: 500;
     }
-    .btn-primary:hover { filter: brightness(1.08); }
-    .btn-secondary {
+
+    .btn-cta {
       width: 100%;
-      background: var(--bg-800);
-      color: var(--text-100);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 7px;
-      cursor: pointer;
-      font-size: 12px;
-      margin-top: 6px;
-    }
-    .btn-secondary:hover { border-color: var(--cyan); }
-
-    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
-    .kpi-box {
-      background: var(--bg-900);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 7px 8px;
-    }
-    .kpi-label { font-size: 10.5px; color: var(--text-400); }
-    .kpi-val { font-size: 15px; font-weight: 700; margin-top: 2px; }
-
-    .parcel-item {
-      background: var(--bg-900);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--emerald);
-      border-radius: 6px;
-      padding: 8px;
-      margin-top: 6px;
-      cursor: pointer;
-    }
-    .parcel-item:hover { border-color: var(--cyan); }
-
-    footer {
-      height: 36px;
-      background: var(--bg-900);
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 16px;
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-family: var(--mono);
       font-size: 11.5px;
-      color: var(--text-300);
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: transform 0.1s, background 0.15s;
     }
-    .status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); margin-right: 6px; }
+    .btn-cta:hover { background: #1e293b; }
+    .btn-outline {
+      width: 100%;
+      background: #fff;
+      color: var(--slate-900);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 7px;
+    }
+    .btn-outline:hover { border-color: var(--emerald); color: var(--emerald-dark); }
+
+    .target-chip {
+      background: var(--tile-bg);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 11px;
+      color: var(--slate-700);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .link-mini {
+      color: var(--emerald-dark);
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      background: none;
+      font-size: 11px;
+      white-space: nowrap;
+    }
 
     /* Modal */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.72);
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(4px);
       display: none; align-items: center; justify-content: center; z-index: 2000;
     }
     .modal {
-      background: var(--bg-900); border: 1px solid var(--border); border-radius: 10px;
-      width: 680px; max-width: 94vw; max-height: 86vh; overflow-y: auto; padding: 18px;
+      background: #fff; border-radius: 16px; box-shadow: var(--shadow);
+      width: 680px; max-width: 94vw; max-height: 86vh; overflow-y: auto; padding: 22px;
     }
-    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
-    th, td { border-bottom: 1px solid var(--border); padding: 6px 8px; text-align: left; }
-    th { color: var(--text-400); font-weight: 600; }
-    .hint { font-size: 11px; color: var(--text-400); line-height: 1.4; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 12px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 8px; text-align: left; }
+    th { font-family: var(--mono); font-size: 10.5px; color: var(--slate-500); text-transform: uppercase; }
+    .badge-chip {
+      display: inline-block;
+      background: var(--tile-bg);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      margin: 3px 4px 3px 0;
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <span class="brand-badge">GBI-UHI ASTANA</span>
-      <span>Intelligent GIS Decision Support Platform</span>
+  <div id="map"></div>
+
+  <!-- TOP FLOATING BAR -->
+  <div class="top-bar">
+    <div class="search-pill">
+      <span style="color:var(--slate-400);font-size:13px;">&#128269;</span>
+      <select id="quickJump" onchange="jumpToLocation(this.value)">
+        <option value="ALL">Jump to Astana district or urban hotspot...</option>
+        <option value="Yesil">Yesil District (Left Bank • EXPO • Mangilik El)</option>
+        <option value="Nura">Nura District (Khan Shatyr • Taldykol)</option>
+        <option value="Saryarka">Saryarka District (Historic Center • Dense Built)</option>
+        <option value="Almaty">Almaty District (Presidential &amp; Triathlon Parks)</option>
+        <option value="Baikonur">Baikonur District (Industrial Logistics Hotspot)</option>
+      </select>
     </div>
-    <div class="header-right">
-      <span class="pill" id="headerStats">Loading Astana GIS engine...</span>
-      <button class="btn-ghost" onclick="openMetricsModal()">ML &amp; Spatial CV Report</button>
-      <a class="btn-ghost" href="/docs" target="_blank" style="text-decoration:none;">Swagger API</a>
-    </div>
-  </header>
-
-  <div class="workspace">
-    <!-- LEFT SIDEBAR -->
-    <aside>
-      <div class="card">
-        <div class="card-title"><span>Raster Layer (210m Grid)</span></div>
-        <label class="layer-option">
-          <input type="radio" name="rasterMetric" value="lst_2026" checked onchange="renderGridLayer()" />
-          <span>Land Surface Temp (Landsat 8/9 LST)</span>
-        </label>
-        <label class="layer-option">
-          <input type="radio" name="rasterMetric" value="ndvi_2026" onchange="renderGridLayer()" />
-          <span>Vegetation Index (NDVI)</span>
-        </label>
-        <label class="layer-option">
-          <input type="radio" name="rasterMetric" value="built_frac" onchange="renderGridLayer()" />
-          <span>Impervious Built-Up (ESA WorldCover)</span>
-        </label>
-        <div class="legend-bar" id="legendBar"></div>
-        <div class="legend-labels" id="legendLabels">
-          <span>28°C (Cool)</span><span>37°C</span><span>46°C+ (Hotspot)</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title"><span>Vector &amp; Graph Overlays</span></div>
-        <label class="layer-option">
-          <input type="checkbox" id="chkDistricts" checked onchange="toggleDistricts()" />
-          <span>Administrative Districts (OSM)</span>
-        </label>
-        <label class="layer-option">
-          <input type="checkbox" id="chkGraph" checked onchange="toggleGraph()" />
-          <span>GBI Ecological Graph (NetworkX)</span>
-        </label>
-        <div class="hint" id="graphSummaryText" style="margin-top:4px;">Loading ecological graph...</div>
-      </div>
-
-      <div class="card">
-        <div class="card-title"><span>Astana District Focus</span></div>
-        <div id="districtList"></div>
-      </div>
-    </aside>
-
-    <!-- MAP CANVAS -->
-    <main style="position:relative;">
-      <div id="map"></div>
-    </main>
-
-    <!-- RIGHT PANEL -->
-    <aside class="right-panel">
-      <div class="tabs">
-        <button class="tab-btn active" id="tabBtnSim" onclick="switchTab('sim')">What-If Simulator</button>
-        <button class="tab-btn" id="tabBtnOpt" onclick="switchTab('opt')">NSGA-II Optimizer</button>
-      </div>
-
-      <!-- TAB 1: WHAT-IF -->
-      <div id="panelSim" style="display:flex; flex-direction:column; gap:10px;">
-        <div class="card">
-          <div class="card-title"><span>Target Zone Selection</span></div>
-          <div class="hint" id="selectedBoxLabel">
-            Click any parcel on the map to target a local ~630m neighborhood, or use current viewport.
-          </div>
-          <button class="btn-secondary" onclick="useViewportBounds()">Use Current Map View Bounds</button>
-        </div>
-
-        <div class="card">
-          <div class="card-title"><span>Green-Blue Intervention Sliders</span></div>
-          <div class="slider-group">
-            <div class="slider-label"><span>Tree Canopy &amp; Lawn</span><strong id="valTree">60%</strong></div>
-            <input type="range" id="sldTree" min="0" max="85" value="60" oninput="document.getElementById('valTree').textContent=this.value+'%'" />
-          </div>
-          <div class="slider-group">
-            <div class="slider-label"><span>Cooling Water Retention</span><strong id="valWater">20%</strong></div>
-            <input type="range" id="sldWater" min="0" max="60" value="20" oninput="document.getElementById('valWater').textContent=this.value+'%'" />
-          </div>
-          <div class="slider-group">
-            <div class="slider-label"><span>Permeable Eco-Paving</span><strong id="valPerm">20%</strong></div>
-            <input type="range" id="sldPerm" min="0" max="60" value="20" oninput="document.getElementById('valPerm').textContent=this.value+'%'" />
-          </div>
-          <button class="btn-primary" onclick="runForecast()">Run AI Microclimate Simulation</button>
-        </div>
-
-        <div class="card" id="simResultsCard">
-          <div class="card-title"><span>LightGBM Surrogate Output</span><span id="simLatency" class="hint">—</span></div>
-          <div class="kpi-grid">
-            <div class="kpi-box"><div class="kpi-label">Baseline LST</div><div class="kpi-val" id="resBaseLst">—</div></div>
-            <div class="kpi-box"><div class="kpi-label">Projected LST</div><div class="kpi-val" style="color:var(--cyan)" id="resProjLst">—</div></div>
-            <div class="kpi-box"><div class="kpi-label">Net Cooling (ΔLST)</div><div class="kpi-val" style="color:var(--emerald)" id="resDeltaLst">—</div></div>
-            <div class="kpi-box"><div class="kpi-label">Cooling Radius</div><div class="kpi-val" id="resRadius">—</div></div>
-            <div class="kpi-box"><div class="kpi-label">Graph Conn. Gain</div><div class="kpi-val" style="color:var(--emerald)" id="resConn">—</div></div>
-            <div class="kpi-box"><div class="kpi-label">Converted Area</div><div class="kpi-val" id="resAreaHa">—</div></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB 2: NSGA-II OPTIMIZER -->
-      <div id="panelOpt" style="display:none; flex-direction:column; gap:10px;">
-        <div class="card">
-          <div class="card-title"><span>Optimization Constraints</span></div>
-          <label class="hint">Target District</label>
-          <select id="optDistrict">
-            <option value="ALL">All Urban Astana</option>
-            <option value="Yesil" selected>Yesil District</option>
-            <option value="Nura">Nura District</option>
-            <option value="Baikonur">Baikonur District</option>
-            <option value="Saryarka">Saryarka District</option>
-            <option value="Almaty">Almaty District</option>
-          </select>
-
-          <label class="hint">Intervention Budget (m²)</label>
-          <input type="number" id="optBudget" value="50000" min="15000" max="300000" step="5000" />
-
-          <label class="hint">Intervention Type</label>
-          <select id="optType">
-            <option value="mixed_green_blue" selected>Mixed Green-Blue (Parks + Retention)</option>
-            <option value="green">Green Corridors / Urban Parks</option>
-            <option value="blue">Blue Cooling Ponds</option>
-          </select>
-
-          <button class="btn-primary" onclick="runOptimization()">Find Pareto-Optimal Sites (NSGA-II)</button>
-          <button class="btn-secondary" id="btnExportGeo" style="display:none;" onclick="exportRecommendedGeoJSON()">Export Recommended GeoJSON</button>
-        </div>
-
-        <div class="card" id="optResultsCard">
-          <div class="card-title"><span>Pareto-Optimal Allocation</span><span id="optMeta" class="hint">—</span></div>
-          <div class="kpi-grid">
-            <div class="kpi-box"><div class="kpi-label">Mean ΔLST</div><div class="kpi-val" style="color:var(--emerald)" id="optMeanDelta">—</div></div>
-            <div class="kpi-box"><div class="kpi-label">Conn. Gain</div><div class="kpi-val" style="color:var(--cyan)" id="optConnGain">—</div></div>
-            <div class="kpi-box"><div class="kpi-label">Allocated Area</div><div class="kpi-val" id="optAlloc">—</div></div>
-            <div class="kpi-box"><div class="kpi-label">Pareto Front Size</div><div class="kpi-val" id="optFrontSize">—</div></div>
-          </div>
-          <div id="optParcelList" style="margin-top:8px;"></div>
-        </div>
-      </div>
-    </aside>
+    <button class="pill-btn" onclick="openMetricsModal()">
+      <span class="dot-live"></span>
+      <span id="badgeMetrics">LightGBM R²=0.767</span>
+    </button>
+    <a class="pill-btn" href="/docs" target="_blank">Swagger API</a>
   </div>
 
-  <footer>
-    <div><span class="status-dot"></span><span id="footerStatus">Connected to FastAPI ML &amp; Graph Backend</span></div>
-    <div id="footerSummary">EPSG:32642 (UTM 42N) • Landsat 8/9 C2 L2 + ESA WorldCover 10m + Open-Meteo</div>
-  </footer>
+  <!-- FLOATING LEFT SIDEBAR -->
+  <aside class="panel-left">
+    <div class="hero-banner">
+      <div class="hero-eyebrow">GBI-UHI ASTANA • GEO.ML</div>
+      <div class="hero-title" id="heroDistrictName">Astana<br/>Climate</div>
+      <div class="hero-sub">
+        <span id="heroParcelCount">9,553 parcels (210m)</span>
+        <span>EPSG:32642</span>
+      </div>
+    </div>
 
-  <!-- METRICS MODAL -->
+    <div class="panel-scroll">
+      <div>
+        <div class="section-head"><span>Satellite Layers</span><span>[05]</span></div>
+        <label class="layer-row">
+          <span class="layer-left">
+            <input type="checkbox" id="chkThermal" checked onchange="setMetricLayer('lst_2026')" />
+            <span>Thermal Intensity</span>
+          </span>
+          <span class="tag-mono">[LST]</span>
+        </label>
+        <label class="layer-row">
+          <span class="layer-left">
+            <input type="checkbox" id="chkNdvi" onchange="setMetricLayer('ndvi_2026')" />
+            <span>Vegetation Index</span>
+          </span>
+          <span class="tag-mono">[NDVI]</span>
+        </label>
+        <label class="layer-row">
+          <span class="layer-left">
+            <input type="checkbox" id="chkBuilt" onchange="setMetricLayer('built_frac')" />
+            <span>Impervious Built-Up</span>
+          </span>
+          <span class="tag-mono">[BLT]</span>
+        </label>
+        <label class="layer-row">
+          <span class="layer-left">
+            <input type="checkbox" id="chkDistricts" checked onchange="toggleDistricts()" />
+            <span>District Boundaries</span>
+          </span>
+          <span class="tag-mono">[OSM]</span>
+        </label>
+        <label class="layer-row">
+          <span class="layer-left">
+            <input type="checkbox" id="chkGraph" checked onchange="toggleGraph()" />
+            <span>GBI Eco-Graph</span>
+          </span>
+          <span class="tag-mono">[NET]</span>
+        </label>
+      </div>
+
+      <div>
+        <div class="section-head">
+          <span>District Stats</span>
+          <span id="districtCodeTag">ASTANA_CORE</span>
+        </div>
+        <div class="district-pills" id="districtPills"></div>
+        <div class="kpi-grid">
+          <div class="kpi-tile">
+            <div class="kpi-val" id="kpiLst">40.5°C</div>
+            <div class="kpi-lbl">Avg LST (2026)</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-val" id="kpiTree">9.4%</div>
+            <div class="kpi-lbl">Tree Canopy</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-val" id="kpiEci">0.184</div>
+            <div class="kpi-lbl">Graph ECI</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-val" id="kpiBuilt">25.2%</div>
+            <div class="kpi-lbl">Built-Up Ratio</div>
+          </div>
+        </div>
+        <div class="legend-strip">
+          <div class="legend-bar" id="legendBar"></div>
+          <div class="legend-labels" id="legendLabels">
+            <span>28°C Cool</span><span>37°C</span><span>46°C+ Peak</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- BOTTOM FLOATING DOCK -->
+  <div class="bottom-dock">
+    <button class="dock-btn active" id="dockThermal" onclick="setMetricLayer('lst_2026')">THERMAL</button>
+    <button class="dock-btn" id="dockNdvi" onclick="setMetricLayer('ndvi_2026')">VEGETATION</button>
+    <button class="dock-btn" id="dockBuilt" onclick="setMetricLayer('built_frac')">DENSITY</button>
+    <button class="dock-btn" id="dockGraph" onclick="focusGraphMode()">ECO-GRAPH</button>
+  </div>
+
+  <!-- FLOATING RIGHT PANEL -->
+  <aside class="panel-right">
+    <div class="ai-eyebrow">AI ENGINE • LIGHTGBM + NSGA-II</div>
+    <div class="right-title" id="rightTitle">What-If Scenarios</div>
+
+    <div class="mode-switch">
+      <button class="mode-btn active" id="modeSimBtn" onclick="switchRightMode('sim')">What-If Simulator</button>
+      <button class="mode-btn" id="modeOptBtn" onclick="switchRightMode('opt')">NSGA-II Optimizer</button>
+    </div>
+
+    <!-- MODE 1: WHAT-IF -->
+    <div id="modeSim" style="display:flex; flex-direction:column; flex:1; min-height:0;">
+      <div class="target-chip">
+        <span id="selectedBoxLabel">Target: Left Bank Zone (352 parcels)</span>
+        <button class="link-mini" onclick="useViewportBounds()">Use View</button>
+      </div>
+
+      <div class="slider-block">
+        <div class="slider-head"><span>Increase Tree Canopy</span><span class="slider-val" id="valTree">+60%</span></div>
+        <input type="range" id="sldTree" min="0" max="85" value="60" oninput="document.getElementById('valTree').textContent='+'+this.value+'%'" />
+      </div>
+      <div class="slider-block">
+        <div class="slider-head"><span>Cooling Water Retention</span><span class="slider-val" id="valWater">+20%</span></div>
+        <input type="range" id="sldWater" min="0" max="60" value="20" oninput="document.getElementById('valWater').textContent='+'+this.value+'%'" />
+      </div>
+      <div class="slider-block">
+        <div class="slider-head"><span>Permeable Eco-Paving</span><span class="slider-val" id="valPerm">+20%</span></div>
+        <input type="range" id="sldPerm" min="0" max="60" value="20" oninput="document.getElementById('valPerm').textContent='+'+this.value+'%'" />
+      </div>
+
+      <div class="section-head" style="margin-top:4px;"><span>Surrogate Prediction</span><span id="simLatency">—</span></div>
+      <div class="ranked-list">
+        <div class="ranked-row">
+          <div><div class="ranked-name">Baseline Surface Temp</div><div class="ranked-sub">Observed 2026 Landsat composite</div></div>
+          <div class="ranked-score" style="color:var(--slate-700)" id="resBaseLst">—</div>
+        </div>
+        <div class="ranked-row">
+          <div><div class="ranked-name">Projected Surface Temp</div><div class="ranked-sub">LightGBM post-intervention</div></div>
+          <div class="ranked-score" id="resProjLst">—</div>
+        </div>
+        <div class="ranked-row">
+          <div><div class="ranked-name">Net Cooling Impact (ΔLST)</div><div class="ranked-sub" id="resAreaSub">Converted GBI footprint</div></div>
+          <div class="ranked-score" id="resDeltaLst">—</div>
+        </div>
+        <div class="ranked-row">
+          <div><div class="ranked-name">Cooling Buffer &amp; Connectivity</div><div class="ranked-sub" id="resConnSub">Ecological network reach</div></div>
+          <div class="ranked-score" id="resRadiusConn">—</div>
+        </div>
+      </div>
+
+      <button class="btn-cta" onclick="runForecast()">Run Climate Simulation</button>
+    </div>
+
+    <!-- MODE 2: NSGA-II -->
+    <div id="modeOpt" style="display:none; flex-direction:column; flex:1; min-height:0;">
+      <div class="form-field">
+        <label>Target District</label>
+        <select id="optDistrict">
+          <option value="ALL">All Urban Astana</option>
+          <option value="Yesil" selected>Yesil District</option>
+          <option value="Nura">Nura District</option>
+          <option value="Baikonur">Baikonur District</option>
+          <option value="Saryarka">Saryarka District</option>
+          <option value="Almaty">Almaty District</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Budget (m²)</label>
+        <input type="number" id="optBudget" value="50000" min="15000" max="300000" step="5000" />
+      </div>
+      <div class="form-field">
+        <label>GBI Strategy</label>
+        <select id="optType">
+          <option value="mixed_green_blue" selected>Mixed Green-Blue (Parks + Retention)</option>
+          <option value="green">Urban Tree Parks &amp; Corridors</option>
+          <option value="blue">Blue Cooling Ponds</option>
+        </select>
+      </div>
+
+      <div class="section-head" style="margin-top:4px;">
+        <span>Pareto-Optimal Sites</span>
+        <span id="optMeta">—</span>
+      </div>
+      <div class="ranked-list" id="optParcelList">
+        <div class="ranked-row" style="cursor:default;">
+          <div><div class="ranked-name">Ready to optimize</div><div class="ranked-sub">Select constraints and run NSGA-II</div></div>
+          <div class="ranked-score">44 pop</div>
+        </div>
+      </div>
+
+      <button class="btn-cta" onclick="runOptimization()">Find Pareto-Optimal Sites</button>
+      <button class="btn-outline" id="btnExportGeo" style="display:none;" onclick="exportRecommendedGeoJSON()">Export Recommended GeoJSON</button>
+    </div>
+  </aside>
+
+  <!-- SCIENTIFIC METRICS MODAL -->
   <div class="modal-backdrop" id="metricsModal" onclick="if(event.target===this)this.style.display='none'">
     <div class="modal">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3>Scientific Verification: 5-Fold Spatial Block CV &amp; Temporal Holdout</h3>
-        <button class="btn-ghost" onclick="document.getElementById('metricsModal').style.display='none'">Close</button>
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="font-size:17px;">Scientific Verification: 5-Fold Spatial Block CV &amp; Temporal Holdout</h3>
+        <button class="d-pill" onclick="document.getElementById('metricsModal').style.display='none'">Close</button>
       </div>
-      <div id="metricsModalBody" class="hint">Loading...</div>
+      <div id="metricsModalBody" style="margin-top:10px; color:var(--slate-700); line-height:1.5;">Loading...</div>
     </div>
   </div>
 
   <script>
-    const map = L.map("map", { center: [51.145, 71.435], zoom: 12, preferCanvas: true });
+    const map = L.map("map", { center: [51.145, 71.435], zoom: 12, preferCanvas: true, zoomControl: false });
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: "&copy; OpenStreetMap contributors",
       maxZoom: 19,
@@ -430,9 +775,10 @@
     let districtsGeo = null;
     let graphData = null;
     let metricsData = null;
+    let activeMetric = "lst_2026";
+    let activeDistrict = "ALL";
     let selectedBounds = [71.40, 51.10, 71.45, 51.14];
     let lastOptResult = null;
-    let activeDistrict = "ALL";
 
     function colorForLst(t) {
       if (t < 31) return "#2563eb";
@@ -443,33 +789,55 @@
       return "#dc2626";
     }
     function colorForNdvi(v) {
-      if (v < 0.15) return "#dc2626";
-      if (v < 0.28) return "#f97316";
+      if (v < 0.15) return "#ef4444";
+      if (v < 0.28) return "#f59e0b";
       if (v < 0.40) return "#eab308";
       if (v < 0.52) return "#22c55e";
-      return "#10b981";
+      return "#00cf70";
     }
     function colorForBuilt(f) {
-      if (f < 0.10) return "#0ea5e9";
+      if (f < 0.10) return "#38bdf8";
       if (f < 0.30) return "#22c55e";
       if (f < 0.55) return "#f59e0b";
       return "#ef4444";
     }
 
+    function setMetricLayer(metric) {
+      activeMetric = metric;
+      document.getElementById("chkThermal").checked = metric === "lst_2026";
+      document.getElementById("chkNdvi").checked = metric === "ndvi_2026";
+      document.getElementById("chkBuilt").checked = metric === "built_frac";
+
+      document.getElementById("dockThermal").classList.toggle("active", metric === "lst_2026");
+      document.getElementById("dockNdvi").classList.toggle("active", metric === "ndvi_2026");
+      document.getElementById("dockBuilt").classList.toggle("active", metric === "built_frac");
+      document.getElementById("dockGraph").classList.remove("active");
+      if (!map.hasLayer(gridLayer)) gridLayer.addTo(map);
+      renderGridLayer();
+    }
+
+    function focusGraphMode() {
+      document.getElementById("chkGraph").checked = true;
+      graphLayer.addTo(map);
+      document.getElementById("dockThermal").classList.remove("active");
+      document.getElementById("dockNdvi").classList.remove("active");
+      document.getElementById("dockBuilt").classList.remove("active");
+      document.getElementById("dockGraph").classList.add("active");
+    }
+
     function renderGridLayer() {
       gridLayer.clearLayers();
-      const metric = document.querySelector('input[name="rasterMetric"]:checked').value;
-      const lbls = document.getElementById("legendLabels");
       const bar = document.getElementById("legendBar");
-      if (metric === "lst_2026") {
+      const lbls = document.getElementById("legendLabels");
+      if (activeMetric === "lst_2026") {
         bar.style.background = "linear-gradient(90deg, #2563eb, #06b6d4, #22c55e, #eab308, #f97316, #dc2626)";
-        lbls.innerHTML = "<span>28°C (Cool)</span><span>37°C</span><span>46°C+ (Hotspot)</span>";
-      } else if (metric === "ndvi_2026") {
-        bar.style.background = "linear-gradient(90deg, #dc2626, #f97316, #eab308, #22c55e, #10b981)";
-        lbls.innerHTML = "<span>0.0 (Asphalt/Water)</span><span>0.35</span><span>0.65+ (Canopy)</span>";
+        lbls.innerHTML = "<span>28°C Cool</span><span>37°C</span><span>46°C+ Peak</span>";
+      } else if (activeMetric === "ndvi_2026") {
+        bar.style.background = "linear-gradient(90deg, #ef4444, #f59e0b, #eab308, #22c55e, #00cf70)";
+        lbls.innerHTML = "<span>0.0 Asphalt</span><span>0.35</span><span>0.65+ Canopy</span>";
       } else {
-        bar.style.background = "linear-gradient(90deg, #0ea5e9, #22c55e, #f59e0b, #ef4444)";
-        lbls.innerHTML = "<span>0% Built</span><span>35%</span><span>75%+ Dense Urban</span>";
+        bar.style.background = "linear-gradient(90deg, #38bdf8, #22c55e, #f59e0b, #ef4444)";
+        lbls.innerHTML = "<span>0% Built</span><span>35%</span><span>75%+ Dense</span>";
       }
 
       const filtered = activeDistrict === "ALL"
@@ -477,19 +845,19 @@
         : allParcels.filter(p => p.district === activeDistrict);
 
       for (const p of filtered) {
-        let fill = "#334155";
-        if (metric === "lst_2026") fill = colorForLst(p.lst_2026);
-        else if (metric === "ndvi_2026") fill = colorForNdvi(p.ndvi_2026);
+        let fill = "#94a3b8";
+        if (activeMetric === "lst_2026") fill = colorForLst(p.lst_2026);
+        else if (activeMetric === "ndvi_2026") fill = colorForNdvi(p.ndvi_2026);
         else fill = colorForBuilt(p.built_frac);
 
         const rect = L.rectangle([[p.min_lat, p.min_lon], [p.max_lat, p.max_lon]], {
           renderer: canvasRenderer,
           stroke: false,
           fillColor: fill,
-          fillOpacity: 0.56,
+          fillOpacity: 0.48,
         });
         rect.bindTooltip(
-          `<strong>${p.parcel_id}</strong> (${p.district})<br/>` +
+          `<b>${p.parcel_id}</b> (${p.district})<br/>` +
           `LST 2026: <b>${p.lst_2026.toFixed(1)}°C</b> (Model: ${p.pred_lst_baseline.toFixed(1)}°C)<br/>` +
           `NDVI: ${p.ndvi_2026.toFixed(2)} • Tree: ${(p.tree_frac*100).toFixed(0)}% • Built: ${(p.built_frac*100).toFixed(0)}%`
         );
@@ -502,8 +870,8 @@
           ];
           drawSelectionBox();
           document.getElementById("selectedBoxLabel").innerHTML =
-            `Selected around <strong>${p.parcel_id}</strong> (${p.district}, baseline ${p.lst_2026.toFixed(1)}°C)`;
-          switchTab("sim");
+            `Zone: <b>${p.parcel_id}</b> (${p.district}, ${p.lst_2026.toFixed(1)}°C)`;
+          switchRightMode("sim");
           runForecast();
         });
         rect.addTo(gridLayer);
@@ -514,7 +882,7 @@
       selectionLayer.clearLayers();
       L.rectangle(
         [[selectedBounds[1], selectedBounds[0]], [selectedBounds[3], selectedBounds[2]]],
-        { color: "#06b6d4", weight: 2, dashArray: "6 4", fillOpacity: 0.08 }
+        { color: "#0f172a", weight: 2, dashArray: "5 4", fillColor: "#00cf70", fillOpacity: 0.08 }
       ).addTo(selectionLayer);
     }
 
@@ -522,11 +890,10 @@
       const b = map.getBounds();
       selectedBounds = [
         +b.getWest().toFixed(5), +b.getSouth().toFixed(5),
-        +b.getEast().toFixed(5), +b.getNorth().toFixed(5)
+        +b.getEast().toFixed(5), +b.getNorth().toFixed(5),
       ];
       drawSelectionBox();
-      document.getElementById("selectedBoxLabel").textContent =
-        `Viewport box: [${selectedBounds.join(", ")}]`;
+      document.getElementById("selectedBoxLabel").textContent = "Target: Current Map Viewport";
       runForecast();
     }
 
@@ -534,13 +901,13 @@
       districtsLayer.clearLayers();
       if (!districtsGeo) return;
       L.geoJSON(districtsGeo, {
-        style: { color: "#94a3b8", weight: 1.5, dashArray: "4 4", fillOpacity: 0.03 },
+        style: { color: "#334155", weight: 1.5, dashArray: "4 4", fillOpacity: 0.02 },
         onEachFeature: (feat, layer) => {
           const pr = feat.properties;
           layer.bindTooltip(
             `<b>${pr.district} District</b><br/>Mean LST: ${pr.mean_lst_2026_c}°C (p95: ${pr.p95_lst_2026_c}°C)<br/>Tree: ${pr.mean_tree_pct}% • Built: ${pr.mean_built_pct}%`
           );
-        }
+        },
       }).addTo(districtsLayer);
     }
 
@@ -555,19 +922,19 @@
       for (const e of graphData.edges) {
         L.polyline([e.source_coords, e.target_coords], {
           renderer: canvasRenderer,
-          color: "#10b981",
-          weight: 1.4,
-          opacity: 0.55,
+          color: "#00b05e",
+          weight: 1.6,
+          opacity: 0.65,
         }).addTo(graphLayer);
       }
       for (const n of graphData.nodes) {
         const isBlue = n.node_type === "blue_water";
         const marker = L.circleMarker([n.lat, n.lon], {
           renderer: canvasRenderer,
-          radius: Math.max(4, Math.min(11, Math.sqrt(n.area_ha) * 1.15)),
-          color: isBlue ? "#38bdf8" : "#34d399",
-          fillColor: isBlue ? "#0284c7" : "#059669",
-          fillOpacity: 0.85,
+          radius: Math.max(4.5, Math.min(11, Math.sqrt(n.area_ha) * 1.15)),
+          color: "#ffffff",
+          fillColor: isBlue ? "#0284c7" : "#00cf70",
+          fillOpacity: 0.92,
           weight: 1.5,
         });
         marker.bindTooltip(
@@ -575,8 +942,6 @@
         );
         marker.addTo(graphLayer);
       }
-      document.getElementById("graphSummaryText").textContent =
-        `${graphData.node_count} GBI hubs, ${graphData.edge_count} corridors, ECI=${graphData.ecological_connectivity_index}`;
     }
 
     function toggleGraph() {
@@ -584,44 +949,63 @@
       else map.removeLayer(graphLayer);
     }
 
-    function renderDistrictSidebar() {
-      const container = document.getElementById("districtList");
+    function renderDistrictPills() {
+      const container = document.getElementById("districtPills");
       container.innerHTML = "";
-      const allRow = document.createElement("div");
-      allRow.className = "district-row" + (activeDistrict === "ALL" ? " active" : "");
-      allRow.innerHTML = `<span>All Astana (9,553 parcels)</span><span class="temp-tag temp-warm">40.5°C</span>`;
-      allRow.onclick = () => selectDistrict("ALL");
-      container.appendChild(allRow);
-
-      for (const f of districtsGeo.features) {
-        const pr = f.properties;
-        const cls = pr.mean_lst_2026_c >= 41.5 ? "temp-hot" : pr.mean_lst_2026_c >= 40.0 ? "temp-warm" : "temp-mild";
-        const row = document.createElement("div");
-        row.className = "district-row" + (activeDistrict === pr.district ? " active" : "");
-        row.innerHTML = `<div><div>${pr.district}</div><div class="hint">Tree ${pr.mean_tree_pct}% • Built ${pr.mean_built_pct}%</div></div><span class="temp-tag ${cls}">${pr.mean_lst_2026_c}°C</span>`;
-        row.onclick = () => selectDistrict(pr.district, f);
-        container.appendChild(row);
+      const names = ["ALL", ...districtsGeo.features.map(f => f.properties.district)];
+      for (const name of names) {
+        const btn = document.createElement("button");
+        btn.className = "d-pill" + (activeDistrict === name ? " active" : "");
+        btn.textContent = name === "ALL" ? "All Astana" : name;
+        btn.onclick = () => selectDistrict(name);
+        container.appendChild(btn);
       }
     }
 
-    function selectDistrict(name, featureObj) {
+    function jumpToLocation(val) {
+      selectDistrict(val);
+    }
+
+    function selectDistrict(name) {
       activeDistrict = name;
-      renderDistrictSidebar();
+      document.getElementById("quickJump").value = name;
+      renderDistrictPills();
       renderGridLayer();
+
       if (name === "ALL") {
+        document.getElementById("heroDistrictName").innerHTML = "Astana<br/>Climate";
+        document.getElementById("districtCodeTag").textContent = "ASTANA_CORE";
+        document.getElementById("heroParcelCount").textContent = `${allParcels.length.toLocaleString()} parcels (210m)`;
+        const avgLst = allParcels.reduce((s, p) => s + p.lst_2026, 0) / allParcels.length;
+        const avgTree = allParcels.reduce((s, p) => s + p.tree_frac, 0) / allParcels.length * 100;
+        const avgBuilt = allParcels.reduce((s, p) => s + p.built_frac, 0) / allParcels.length * 100;
+        document.getElementById("kpiLst").textContent = avgLst.toFixed(1) + "°C";
+        document.getElementById("kpiTree").textContent = avgTree.toFixed(1) + "%";
+        document.getElementById("kpiBuilt").textContent = avgBuilt.toFixed(1) + "%";
         map.setView([51.145, 71.435], 12);
-      } else if (featureObj) {
-        const b = L.geoJSON(featureObj).getBounds();
-        map.fitBounds(b, { padding: [25, 25] });
-        document.getElementById("optDistrict").value = name;
+      } else {
+        const feat = districtsGeo.features.find(f => f.properties.district === name);
+        if (feat) {
+          const pr = feat.properties;
+          document.getElementById("heroDistrictName").innerHTML = `${pr.district}<br/>District`;
+          document.getElementById("districtCodeTag").textContent = `${pr.district.toUpperCase()}_ZONE`;
+          document.getElementById("heroParcelCount").textContent = `${pr.parcel_count.toLocaleString()} parcels (210m)`;
+          document.getElementById("kpiLst").textContent = pr.mean_lst_2026_c + "°C";
+          document.getElementById("kpiTree").textContent = pr.mean_tree_pct + "%";
+          document.getElementById("kpiBuilt").textContent = pr.mean_built_pct + "%";
+          document.getElementById("optDistrict").value = name;
+          map.fitBounds(L.geoJSON(feat).getBounds(), { padding: [30, 30] });
+        }
       }
     }
 
-    function switchTab(tab) {
-      document.getElementById("panelSim").style.display = tab === "sim" ? "flex" : "none";
-      document.getElementById("panelOpt").style.display = tab === "opt" ? "flex" : "none";
-      document.getElementById("tabBtnSim").classList.toggle("active", tab === "sim");
-      document.getElementById("tabBtnOpt").classList.toggle("active", tab === "opt");
+    function switchRightMode(mode) {
+      document.getElementById("modeSim").style.display = mode === "sim" ? "flex" : "none";
+      document.getElementById("modeOpt").style.display = mode === "opt" ? "flex" : "none";
+      document.getElementById("modeSimBtn").classList.toggle("active", mode === "sim");
+      document.getElementById("modeOptBtn").classList.toggle("active", mode === "opt");
+      document.getElementById("rightTitle").textContent =
+        mode === "sim" ? "What-If Scenarios" : "NSGA-II Optimizer";
     }
 
     async function runForecast() {
@@ -641,12 +1025,9 @@
       document.getElementById("resBaseLst").textContent = d.baseline_lst_celsius + "°C";
       document.getElementById("resProjLst").textContent = d.mean_projected_lst_celsius + "°C";
       document.getElementById("resDeltaLst").textContent = (d.delta_lst_celsius > 0 ? "+" : "") + d.delta_lst_celsius + "°C";
-      document.getElementById("resRadius").textContent = d.cooling_radius_m + " m";
-      document.getElementById("resConn").textContent = "+" + d.connectivity_gain_pct + "%";
-      document.getElementById("resAreaHa").textContent = (d.converted_gbi_hectares || 0) + " ha";
+      document.getElementById("resAreaSub").textContent = `${d.converted_gbi_hectares || 0} ha across ${d.parcels_evaluated} parcels`;
+      document.getElementById("resRadiusConn").textContent = `${d.cooling_radius_m}m / +${d.connectivity_gain_pct}%`;
       document.getElementById("simLatency").textContent = d.inference_time_ms + " ms";
-      document.getElementById("footerStatus").textContent =
-        `LightGBM simulation complete (${d.parcels_evaluated} parcels, ${d.inference_time_ms} ms)`;
     }
 
     async function runOptimization() {
@@ -663,11 +1044,7 @@
       const d = await res.json();
       lastOptResult = d;
       document.getElementById("btnExportGeo").style.display = "block";
-      document.getElementById("optMeta").textContent = `${d.execution_time_ms} ms`;
-      document.getElementById("optMeanDelta").textContent = `-${d.estimated_lst_reduction_celsius}°C`;
-      document.getElementById("optConnGain").textContent = `+${d.ecological_connectivity_gain_pct}%`;
-      document.getElementById("optAlloc").textContent = `${(d.allocated_sq_meters / 10000).toFixed(2)} ha`;
-      document.getElementById("optFrontSize").textContent = `${d.pareto_frontier_size} pts`;
+      document.getElementById("optMeta").textContent = `-${d.estimated_lst_reduction_celsius}°C • ${d.execution_time_ms} ms`;
 
       optimizeLayer.clearLayers();
       const list = document.getElementById("optParcelList");
@@ -675,27 +1052,25 @@
       const boundsAll = [];
 
       for (const p of d.suggested_parcels) {
-        const color = p.type === "cooling_pond" ? "#06b6d4" : "#10b981";
+        const color = p.type === "cooling_pond" ? "#0284c7" : "#00cf70";
         const poly = L.rectangle([[p.bounds[1], p.bounds[0]], [p.bounds[3], p.bounds[2]]], {
-          color, weight: 3, fillColor: color, fillOpacity: 0.45,
+          color: "#0f172a", weight: 2.5, fillColor: color, fillOpacity: 0.65,
         }).addTo(optimizeLayer);
         poly.bindTooltip(
-          `<b>RANK #${p.priority}: ${p.parcel_id}</b><br/>Type: ${p.type}<br/>${p.baseline_lst_c}°C → ${p.projected_lst_c}°C (<b>${p.delta_lst_c}°C</b>)<br/>Area: ${p.allocated_sq_m.toLocaleString()} m²`
+          `<b>#${p.priority} ${p.parcel_id}</b> (${p.type})<br/>${p.baseline_lst_c}°C → ${p.projected_lst_c}°C (<b>${p.delta_lst_c}°C</b>)<br/>Area: ${(p.allocated_sq_m/10000).toFixed(2)} ha`
         );
         boundsAll.push([p.lat, p.lon]);
 
-        const card = document.createElement("div");
-        card.className = "parcel-item";
-        card.style.borderLeftColor = color;
-        card.innerHTML =
-          `<div style="display:flex;justify-content:space-between;"><b>#${p.priority} ${p.parcel_id}</b><span style="color:${color};font-weight:700;">${p.delta_lst_c}°C</span></div>` +
-          `<div class="hint">${p.district} • ${p.type} • ${(p.allocated_sq_m/10000).toFixed(2)} ha • Conn +${p.connectivity_gain_pct}%</div>`;
-        card.onclick = () => map.setView([p.lat, p.lon], 15);
-        list.appendChild(card);
+        const row = document.createElement("div");
+        row.className = "ranked-row";
+        row.innerHTML =
+          `<div><div class="ranked-name">#${p.priority} ${p.parcel_id}</div>` +
+          `<div class="ranked-sub">${p.district} • ${p.type} • ${(p.allocated_sq_m/10000).toFixed(2)} ha</div></div>` +
+          `<div class="ranked-score" style="color:${color}">${p.delta_lst_c}°C</div>`;
+        row.onclick = () => map.setView([p.lat, p.lon], 15);
+        list.appendChild(row);
       }
-      if (boundsAll.length) map.fitBounds(L.latLngBounds(boundsAll), { padding: [45, 45], maxZoom: 14 });
-      document.getElementById("footerStatus").textContent =
-        `NSGA-II found ${d.suggested_parcels.length} Pareto-optimal parcels in ${d.execution_time_ms} ms`;
+      if (boundsAll.length) map.fitBounds(L.latLngBounds(boundsAll), { padding: [60, 60], maxZoom: 14 });
     }
 
     function exportRecommendedGeoJSON() {
@@ -728,18 +1103,18 @@
       const ev = metricsData.evaluation;
       const cv = ev.spatial_cv_5fold;
       const ho = ev.temporal_holdout_2026;
-      let html = `<p>Dataset: <b>${ev.dataset.total_parcels}</b> Astana parcels (210m × 210m) across <b>${ev.dataset.spatial_blocks_5km}</b> spatial blocks (5 km × 5 km), 12 cloud-free summer Landsat 8/9 scenes (2023–2026).</p>`;
+      let html = `<p>Dataset: <b>${ev.dataset.total_parcels.toLocaleString()}</b> Astana parcels (210m × 210m) across <b>${ev.dataset.spatial_blocks_5km}</b> spatial blocks (5 km × 5 km), 12 cloud-free Landsat 8/9 scenes (2023–2026).</p>`;
       html += `<table><thead><tr><th>Model (5-Fold Spatial Block CV)</th><th>R²</th><th>RMSE (°C)</th><th>MAE (°C)</th></tr></thead><tbody>`;
       for (const [k, v] of Object.entries(cv)) {
         html += `<tr><td><b>${k}</b></td><td>${v.r2}</td><td>${v.rmse_c}</td><td>${v.mae_c}</td></tr>`;
       }
       html += `<tr><td><b>Temporal Holdout 2026 (LightGBM)</b></td><td>${ho.r2}</td><td>${ho.rmse_c}</td><td>${ho.mae_c}</td></tr>`;
       html += `</tbody></table>`;
-      html += `<h4 style="margin-top:12px;color:#f1f5f9;">Top Predictors (LightGBM Importance)</h4><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">`;
+      html += `<div style="margin-top:14px;"><b>Top Predictors (LightGBM Feature Importance)</b><div style="margin-top:6px;">`;
       for (const fi of ev.feature_importances.slice(0, 8)) {
-        html += `<span class="pill">${fi.feature}: <strong>${fi.importance_pct}%</strong></span>`;
+        html += `<span class="badge-chip">${fi.feature}: <b>${fi.importance_pct}%</b></span>`;
       }
-      html += `</div>`;
+      html += `</div></div>`;
       document.getElementById("metricsModalBody").innerHTML = html;
     }
 
@@ -756,12 +1131,12 @@
       metricsData = metRes;
 
       const cvLgb = metRes.evaluation.spatial_cv_5fold.lightgbm;
-      document.getElementById("headerStats").innerHTML =
-        `<strong>${gridRes.count.toLocaleString()}</strong> parcels • LightGBM Spatial CV R²=<strong>${cvLgb.r2}</strong> • RMSE=<strong>${cvLgb.rmse_c}°C</strong>`;
+      document.getElementById("badgeMetrics").textContent = `LightGBM R²=${cvLgb.r2} • RMSE=${cvLgb.rmse_c}°C`;
+      document.getElementById("kpiEci").textContent = graphRes.ecological_connectivity_index;
 
       renderDistricts();
-      renderDistrictSidebar();
-      renderGridLayer();
+      renderDistrictPills();
+      selectDistrict("ALL");
       renderGraph();
       drawSelectionBox();
       runForecast();
