@@ -1,0 +1,45 @@
+# =============================================================================
+# GBI-UHI Intelligent GIS (Astana) — Local & Staging Container Stack
+# Services: PostgreSQL 16 + PostGIS 3.4 & FastAPI ML/GIS Backend
+# Task: DIP-16 | Responsible: Zhetpis Baigulov
+# =============================================================================
+
+services:
+  postgis:
+    image: postgis/postgis:16-3.4
+    container_name: gbi_uhi_postgis
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-gbi_uhi_astana}
+      POSTGRES_USER: ${POSTGRES_USER:-gbi_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme_local_dev}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgis_data:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-gbi_user} -d ${POSTGRES_DB:-gbi_uhi_astana}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: gbi_uhi_backend
+    restart: unless-stopped
+    depends_on:
+      postgis:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-gbi_user}:${POSTGRES_PASSWORD:-changeme_local_dev}@postgis:5432/${POSTGRES_DB:-gbi_uhi_astana}
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+
+volumes:
+  postgis_data:
+    driver: local
